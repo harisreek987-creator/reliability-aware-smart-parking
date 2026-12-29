@@ -1,0 +1,81 @@
+{
+  "executedAt": "2026-11-30T19:01:58.805Z",
+  "softwareVersion": "0.1.0",
+  "driverRole": "student",
+  "seeds": [
+    1001,
+    2002,
+    3003,
+    4004,
+    5005
+  ],
+  "totalScenarios": 7,
+  "totalRuns": 35,
+  "totalLogicalTicks": 10500,
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "S1 — Baseline Calibration",
+      "detectionErrorRate": 0.03,
+      "totalTicks": 300,
+      "globalOutageWindow": null,
+      "zoneOutageWindows": {}
+    },
+    {
+      "id": "S2_5",
+      "name": "S2 (5%) — Noise Sensitivity",
+      "detectionErrorRate": 0.05,
+      "totalTicks": 300,
+      "globalOutageWindow": null,
+      "zoneOutageWindows": {}
+    },
+    {
+      "id": "S2_10",
+      "name": "S2 (10%) — Noise Sensitivity",
+      "detectionErrorRate": 0.1,
+      "totalTicks": 300,
+      "globalOutageWindow": null,
+      "zoneOutageWindows": {}
+    },
+    {
+      "id": "S2_15",
+      "name": "S2 (15%) — Noise Sensitivity",
+      "detectionErrorRate": 0.15,
+      "totalTicks": 300,
+      "globalOutageWindow": null,
+      "zoneOutageWindows": {}
+    },
+    {
+      "id": "S2_25",
+      "name": "S2 (25%) — Noise Sensitivity",
+      "detectionErrorRate": 0.25,
+      "totalTicks": 300,
+      "globalOutageWindow": null,
+      "zoneOutageWindows": {}
+    },
+    {
+      "id": "S3",
+      "name": "S3 — Global Outage Stress Test",
+      "detectionErrorRate": 0.1,
+      "totalTicks": 300,
+      "globalOutageWindow": {
+        "startTick": 100,
+        "endTick": 160
+      },
+      "zoneOutageWindows": {}
+    },
+    {
+      "id": "S4",
+      "name": "S4 — Zone B Camera Failure Test",
+      "detectionErrorRate": 0.1,
+      "totalTicks": 300,
+      "globalOutageWindow": null,
+      "zoneOutageWindows": {
+        "B": {
+          "startTick": 100,
+          "endTick": 160
+        }
+      }
+    }
+  ]
+}

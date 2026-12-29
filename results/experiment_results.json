@@ -1,0 +1,2593 @@
+[
+  {
+    "scenario": {
+      "id": "S1",
+      "name": "S1 — Baseline Calibration",
+      "description": "3% detection error, no outage, 300 ticks",
+      "detectionErrorRate": 0.03,
+      "totalTicks": 300,
+      "globalOutageWindow": null,
+      "zoneOutageWindows": {},
+      "status": "planned"
+    },
+    "seeds": [
+      1001,
+      2002,
+      3003,
+      4004,
+      5005
+    ],
+    "driverRole": "student",
+    "executed": true,
+    "seedRuns": [
+      {
+        "seed": 1001,
+        "scenarioId": "S1",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 3189,
+              "fp": 186,
+              "fn": 95,
+              "tn": 5530,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 3284,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9448888888888889,
+            "recall": 0.9710718635809987,
+            "f1": 0.9578014716924463,
+            "fvr": 0.02892813641900122,
+            "rolling30Fvr": 0.041666666666666664,
+            "coverage": 100,
+            "updateLatency": 0.023952095808383235,
+            "confirmedChangeCount": 167,
+            "misleadingRecommendations": 9
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 3189,
+              "fp": 95,
+              "fn": 95,
+              "tn": 5621,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 3284,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9710718635809987,
+            "recall": 0.9710718635809987,
+            "f1": 0.9710718635809987,
+            "fvr": 0.02892813641900122,
+            "rolling30Fvr": 0.016304347826086956,
+            "coverage": 100,
+            "updateLatency": 1.119496855345912,
+            "confirmedChangeCount": 159,
+            "misleadingRecommendations": 0
+          }
+        }
+      },
+      {
+        "seed": 2002,
+        "scenarioId": "S1",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 5290,
+              "fp": 92,
+              "fn": 168,
+              "tn": 3450,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 5458,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9829059829059829,
+            "recall": 0.9692194943202639,
+            "f1": 0.9760147601476016,
+            "fvr": 0.030780505679736166,
+            "rolling30Fvr": 0.03372434017595308,
+            "coverage": 100,
+            "updateLatency": 0.015306122448979591,
+            "confirmedChangeCount": 196,
+            "misleadingRecommendations": 10
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 5330,
+              "fp": 111,
+              "fn": 128,
+              "tn": 3431,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 5458,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9795993383569197,
+            "recall": 0.9765481861487725,
+            "f1": 0.9780713826956601,
+            "fvr": 0.023451813851227556,
+            "rolling30Fvr": 0.02932551319648094,
+            "coverage": 100,
+            "updateLatency": 1.168421052631579,
+            "confirmedChangeCount": 190,
+            "misleadingRecommendations": 2
+          }
+        }
+      },
+      {
+        "seed": 3003,
+        "scenarioId": "S1",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 5875,
+              "fp": 94,
+              "fn": 185,
+              "tn": 2846,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 6060,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.984251968503937,
+            "recall": 0.9694719471947195,
+            "f1": 0.9768060520409012,
+            "fvr": 0.03052805280528053,
+            "rolling30Fvr": 0.027210884353741496,
+            "coverage": 100,
+            "updateLatency": 0.04568527918781726,
+            "confirmedChangeCount": 197,
+            "misleadingRecommendations": 15
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 5932,
+              "fp": 127,
+              "fn": 128,
+              "tn": 2812,
+              "wOcc": 0,
+              "wVac": 1
+            },
+            "nOcc": 6060,
+            "nDef": 8999,
+            "nTotal": 9000,
+            "precision": 0.9790394454530451,
+            "recall": 0.9788778877887789,
+            "f1": 0.9789586599554418,
+            "fvr": 0.021122112211221122,
+            "rolling30Fvr": 0.01904761904761905,
+            "coverage": 99.9888888888889,
+            "updateLatency": 1.2473684210526317,
+            "confirmedChangeCount": 190,
+            "misleadingRecommendations": 3
+          }
+        }
+      },
+      {
+        "seed": 4004,
+        "scenarioId": "S1",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 2599,
+              "fp": 186,
+              "fn": 85,
+              "tn": 6130,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 2684,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9332136445242369,
+            "recall": 0.9683308494783904,
+            "f1": 0.9504479795209361,
+            "fvr": 0.03166915052160954,
+            "rolling30Fvr": 0.025688073394495414,
+            "coverage": 100,
+            "updateLatency": 0.021621621621621623,
+            "confirmedChangeCount": 185,
+            "misleadingRecommendations": 8
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 2556,
+              "fp": 114,
+              "fn": 126,
+              "tn": 6202,
+              "wOcc": 2,
+              "wVac": 0
+            },
+            "nOcc": 2684,
+            "nDef": 8998,
+            "nTotal": 9000,
+            "precision": 0.9573033707865168,
+            "recall": 0.9530201342281879,
+            "f1": 0.9551569506726457,
+            "fvr": 0.04694485842026826,
+            "rolling30Fvr": 0.03486238532110092,
+            "coverage": 99.97777777777777,
+            "updateLatency": 1.2793296089385475,
+            "confirmedChangeCount": 179,
+            "misleadingRecommendations": 0
+          }
+        }
+      },
+      {
+        "seed": 5005,
+        "scenarioId": "S1",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 4573,
+              "fp": 115,
+              "fn": 141,
+              "tn": 4171,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 4714,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9754692832764505,
+            "recall": 0.9700890963088672,
+            "f1": 0.9727717506913423,
+            "fvr": 0.029910903691132796,
+            "rolling30Fvr": 0.029684601113172542,
+            "coverage": 100,
+            "updateLatency": 0.026737967914438502,
+            "confirmedChangeCount": 187,
+            "misleadingRecommendations": 11
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 4597,
+              "fp": 106,
+              "fn": 117,
+              "tn": 4178,
+              "wOcc": 0,
+              "wVac": 2
+            },
+            "nOcc": 4714,
+            "nDef": 8998,
+            "nTotal": 9000,
+            "precision": 0.9774611949819264,
+            "recall": 0.9751803139584218,
+            "f1": 0.9763194223213337,
+            "fvr": 0.024819686041578276,
+            "rolling30Fvr": 0.01855287569573284,
+            "coverage": 99.97777777777777,
+            "updateLatency": 1.1813186813186813,
+            "confirmedChangeCount": 182,
+            "misleadingRecommendations": 5
+          }
+        }
+      }
+    ],
+    "summary": {
+      "baseline": {
+        "precision": {
+          "mean": 0.9641459536198992,
+          "stdDev": 0.023516221081876197,
+          "definedCount": 5
+        },
+        "recall": {
+          "mean": 0.969636650176648,
+          "stdDev": 0.001021127631950307,
+          "definedCount": 5
+        },
+        "f1": {
+          "mean": 0.9667684028186454,
+          "stdDev": 0.01192740313189358,
+          "definedCount": 5
+        },
+        "fvr": {
+          "mean": 0.030363349823352054,
+          "stdDev": 0.001021127631950325,
+          "definedCount": 5
+        },
+        "rolling30Fvr": {
+          "mean": 0.031594913140805835,
+          "stdDev": 0.006397937847873872,
+          "definedCount": 5
+        },
+        "coverage": {
+          "mean": 100,
+          "stdDev": 0,
+          "definedCount": 5
+        },
+        "updateLatency": {
+          "mean": 0.026660617396248042,
+          "stdDev": 0.011441108583769705,
+          "definedCount": 5
+        },
+        "misleadingRecommendations": {
+          "mean": 10.6,
+          "stdDev": 2.701851217221259,
+          "definedCount": 5
+        }
+      },
+      "reliabilityAware": {
+        "precision": {
+          "mean": 0.9728950426318814,
+          "stdDev": 0.009353812421499914,
+          "definedCount": 5
+        },
+        "recall": {
+          "mean": 0.970939677141032,
+          "stdDev": 0.010411304597108418,
+          "definedCount": 5
+        },
+        "f1": {
+          "mean": 0.9719156558452161,
+          "stdDev": 0.009854646411419353,
+          "definedCount": 5
+        },
+        "fvr": {
+          "mean": 0.029053321388659285,
+          "stdDev": 0.010396242140676373,
+          "definedCount": 5
+        },
+        "rolling30Fvr": {
+          "mean": 0.023618548217404143,
+          "stdDev": 0.008047441845444269,
+          "definedCount": 5
+        },
+        "coverage": {
+          "mean": 99.98888888888888,
+          "stdDev": 0.011111111111112848,
+          "definedCount": 5
+        },
+        "updateLatency": {
+          "mean": 1.1991869238574702,
+          "stdDev": 0.06395433250973315,
+          "definedCount": 5
+        },
+        "misleadingRecommendations": {
+          "mean": 2,
+          "stdDev": 2.1213203435596424,
+          "definedCount": 5
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "S2_5",
+      "name": "S2 (5%) — Noise Sensitivity",
+      "description": "5% detection error, no outage, 300 ticks",
+      "detectionErrorRate": 0.05,
+      "totalTicks": 300,
+      "globalOutageWindow": null,
+      "zoneOutageWindows": {},
+      "status": "planned"
+    },
+    "seeds": [
+      1001,
+      2002,
+      3003,
+      4004,
+      5005
+    ],
+    "driverRole": "student",
+    "executed": true,
+    "seedRuns": [
+      {
+        "seed": 1001,
+        "scenarioId": "S2_5",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 3108,
+              "fp": 267,
+              "fn": 176,
+              "tn": 5449,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 3284,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9208888888888889,
+            "recall": 0.9464068209500609,
+            "f1": 0.9334734945186964,
+            "fvr": 0.0535931790499391,
+            "rolling30Fvr": 0.07427536231884058,
+            "coverage": 100,
+            "updateLatency": 0.041916167664670656,
+            "confirmedChangeCount": 167,
+            "misleadingRecommendations": 22
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 3178,
+              "fp": 98,
+              "fn": 106,
+              "tn": 5618,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 3284,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9700854700854701,
+            "recall": 0.9677222898903776,
+            "f1": 0.9689024390243902,
+            "fvr": 0.03227771010962241,
+            "rolling30Fvr": 0.012681159420289856,
+            "coverage": 100,
+            "updateLatency": 1.20625,
+            "confirmedChangeCount": 160,
+            "misleadingRecommendations": 0
+          }
+        }
+      },
+      {
+        "seed": 2002,
+        "scenarioId": "S2_5",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 5195,
+              "fp": 191,
+              "fn": 263,
+              "tn": 3351,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 5458,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9645376903082065,
+            "recall": 0.9518138512275559,
+            "f1": 0.9581335300627075,
+            "fvr": 0.04818614877244412,
+            "rolling30Fvr": 0.051319648093841645,
+            "coverage": 100,
+            "updateLatency": 0.04081632653061224,
+            "confirmedChangeCount": 196,
+            "misleadingRecommendations": 18
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 5323,
+              "fp": 108,
+              "fn": 134,
+              "tn": 3432,
+              "wOcc": 1,
+              "wVac": 2
+            },
+            "nOcc": 5458,
+            "nDef": 8997,
+            "nTotal": 9000,
+            "precision": 0.9801141594549807,
+            "recall": 0.975444383360821,
+            "f1": 0.977773695811903,
+            "fvr": 0.024551117625503847,
+            "rolling30Fvr": 0.021994134897360705,
+            "coverage": 99.96666666666667,
+            "updateLatency": 1.2052631578947368,
+            "confirmedChangeCount": 190,
+            "misleadingRecommendations": 6
+          }
+        }
+      },
+      {
+        "seed": 3003,
+        "scenarioId": "S2_5",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 5735,
+              "fp": 164,
+              "fn": 325,
+              "tn": 2776,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 6060,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9721986777419902,
+            "recall": 0.9463696369636964,
+            "f1": 0.9591102935028013,
+            "fvr": 0.05363036303630363,
+            "rolling30Fvr": 0.034013605442176874,
+            "coverage": 100,
+            "updateLatency": 0.05583756345177665,
+            "confirmedChangeCount": 197,
+            "misleadingRecommendations": 20
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 5918,
+              "fp": 125,
+              "fn": 142,
+              "tn": 2814,
+              "wOcc": 0,
+              "wVac": 1
+            },
+            "nOcc": 6060,
+            "nDef": 8999,
+            "nTotal": 9000,
+            "precision": 0.9793149098130068,
+            "recall": 0.9765676567656766,
+            "f1": 0.9779393538792035,
+            "fvr": 0.023432343234323433,
+            "rolling30Fvr": 0.017687074829931974,
+            "coverage": 99.9888888888889,
+            "updateLatency": 1.3210526315789475,
+            "confirmedChangeCount": 190,
+            "misleadingRecommendations": 6
+          }
+        }
+      },
+      {
+        "seed": 4004,
+        "scenarioId": "S2_5",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 2549,
+              "fp": 327,
+              "fn": 135,
+              "tn": 5989,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 2684,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.8863004172461753,
+            "recall": 0.9497019374068555,
+            "f1": 0.9169064748201439,
+            "fvr": 0.05029806259314456,
+            "rolling30Fvr": 0.04954128440366973,
+            "coverage": 100,
+            "updateLatency": 0.04891304347826087,
+            "confirmedChangeCount": 184,
+            "misleadingRecommendations": 13
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 2555,
+              "fp": 111,
+              "fn": 127,
+              "tn": 6205,
+              "wOcc": 2,
+              "wVac": 0
+            },
+            "nOcc": 2684,
+            "nDef": 8998,
+            "nTotal": 9000,
+            "precision": 0.9583645911477869,
+            "recall": 0.9526472781506339,
+            "f1": 0.9554973821989529,
+            "fvr": 0.04731743666169896,
+            "rolling30Fvr": 0.027522935779816515,
+            "coverage": 99.97777777777777,
+            "updateLatency": 1.2429378531073447,
+            "confirmedChangeCount": 177,
+            "misleadingRecommendations": 2
+          }
+        }
+      },
+      {
+        "seed": 5005,
+        "scenarioId": "S2_5",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 4482,
+              "fp": 209,
+              "fn": 232,
+              "tn": 4077,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 4714,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9554465998720955,
+            "recall": 0.9507848960543063,
+            "f1": 0.9531100478468899,
+            "fvr": 0.04921510394569368,
+            "rolling30Fvr": 0.04081632653061224,
+            "coverage": 100,
+            "updateLatency": 0.03723404255319149,
+            "confirmedChangeCount": 188,
+            "misleadingRecommendations": 6
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 4579,
+              "fp": 107,
+              "fn": 135,
+              "tn": 4177,
+              "wOcc": 0,
+              "wVac": 2
+            },
+            "nOcc": 4714,
+            "nDef": 8998,
+            "nTotal": 9000,
+            "precision": 0.9771660264618011,
+            "recall": 0.9713619007212558,
+            "f1": 0.974255319148936,
+            "fvr": 0.028638099278744167,
+            "rolling30Fvr": 0.011131725417439703,
+            "coverage": 99.97777777777777,
+            "updateLatency": 1.2021857923497268,
+            "confirmedChangeCount": 183,
+            "misleadingRecommendations": 6
+          }
+        }
+      }
+    ],
+    "summary": {
+      "baseline": {
+        "precision": {
+          "mean": 0.9398744548114714,
+          "stdDev": 0.03579892278221126,
+          "definedCount": 5
+        },
+        "recall": {
+          "mean": 0.949015428520495,
+          "stdDev": 0.002511897981119617,
+          "definedCount": 5
+        },
+        "f1": {
+          "mean": 0.9441467681502479,
+          "stdDev": 0.01841079393600841,
+          "definedCount": 5
+        },
+        "fvr": {
+          "mean": 0.05098457147950501,
+          "stdDev": 0.002511897981119611,
+          "definedCount": 5
+        },
+        "rolling30Fvr": {
+          "mean": 0.04999324535782822,
+          "stdDev": 0.015257371562835296,
+          "definedCount": 5
+        },
+        "coverage": {
+          "mean": 100,
+          "stdDev": 0,
+          "definedCount": 5
+        },
+        "updateLatency": {
+          "mean": 0.04494342873570238,
+          "stdDev": 0.007417410766750859,
+          "definedCount": 5
+        },
+        "misleadingRecommendations": {
+          "mean": 15.8,
+          "stdDev": 6.418722614352485,
+          "definedCount": 5
+        }
+      },
+      "reliabilityAware": {
+        "precision": {
+          "mean": 0.9730090313926091,
+          "stdDev": 0.009090302473537282,
+          "definedCount": 5
+        },
+        "recall": {
+          "mean": 0.968748701777753,
+          "stdDev": 0.009657980920795896,
+          "definedCount": 5
+        },
+        "f1": {
+          "mean": 0.9708736380126771,
+          "stdDev": 0.009344594345756563,
+          "definedCount": 5
+        },
+        "fvr": {
+          "mean": 0.03124334138197856,
+          "stdDev": 0.009644056395160163,
+          "definedCount": 5
+        },
+        "rolling30Fvr": {
+          "mean": 0.01820340606896775,
+          "stdDev": 0.006745252632708372,
+          "definedCount": 5
+        },
+        "coverage": {
+          "mean": 99.98222222222222,
+          "stdDev": 0.0126686158344356,
+          "definedCount": 5
+        },
+        "updateLatency": {
+          "mean": 1.235537886986151,
+          "stdDev": 0.050631592913108855,
+          "definedCount": 5
+        },
+        "misleadingRecommendations": {
+          "mean": 4,
+          "stdDev": 2.8284271247461903,
+          "definedCount": 5
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "S2_10",
+      "name": "S2 (10%) — Noise Sensitivity",
+      "description": "10% detection error, no outage, 300 ticks",
+      "detectionErrorRate": 0.1,
+      "totalTicks": 300,
+      "globalOutageWindow": null,
+      "zoneOutageWindows": {},
+      "status": "planned"
+    },
+    "seeds": [
+      1001,
+      2002,
+      3003,
+      4004,
+      5005
+    ],
+    "driverRole": "student",
+    "executed": true,
+    "seedRuns": [
+      {
+        "seed": 1001,
+        "scenarioId": "S2_10",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 2938,
+              "fp": 561,
+              "fn": 346,
+              "tn": 5155,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 3284,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.8396684767076308,
+            "recall": 0.8946406820950061,
+            "f1": 0.8662833554474422,
+            "fvr": 0.10535931790499391,
+            "rolling30Fvr": 0.10144927536231885,
+            "coverage": 100,
+            "updateLatency": 0.13333333333333333,
+            "confirmedChangeCount": 165,
+            "misleadingRecommendations": 40
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 3143,
+              "fp": 130,
+              "fn": 140,
+              "tn": 5585,
+              "wOcc": 1,
+              "wVac": 1
+            },
+            "nOcc": 3284,
+            "nDef": 8998,
+            "nTotal": 9000,
+            "precision": 0.9602810876871372,
+            "recall": 0.9573560767590619,
+            "f1": 0.9588163514338012,
+            "fvr": 0.04263093788063337,
+            "rolling30Fvr": 0.02717391304347826,
+            "coverage": 99.97777777777777,
+            "updateLatency": 1.4493670886075949,
+            "confirmedChangeCount": 158,
+            "misleadingRecommendations": 7
+          }
+        }
+      },
+      {
+        "seed": 2002,
+        "scenarioId": "S2_10",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 4882,
+              "fp": 348,
+              "fn": 576,
+              "tn": 3194,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 5458,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9334608030592734,
+            "recall": 0.894466837669476,
+            "f1": 0.9135479041916167,
+            "fvr": 0.105533162330524,
+            "rolling30Fvr": 0.1158357771260997,
+            "coverage": 100,
+            "updateLatency": 0.14795918367346939,
+            "confirmedChangeCount": 196,
+            "misleadingRecommendations": 43
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 5285,
+              "fp": 122,
+              "fn": 172,
+              "tn": 3418,
+              "wOcc": 1,
+              "wVac": 2
+            },
+            "nOcc": 5458,
+            "nDef": 8997,
+            "nTotal": 9000,
+            "precision": 0.9774366561864251,
+            "recall": 0.9684808502840389,
+            "f1": 0.9729381443298969,
+            "fvr": 0.031513374862587026,
+            "rolling30Fvr": 0.03812316715542522,
+            "coverage": 99.96666666666667,
+            "updateLatency": 1.3526315789473684,
+            "confirmedChangeCount": 190,
+            "misleadingRecommendations": 5
+          }
+        }
+      },
+      {
+        "seed": 3003,
+        "scenarioId": "S2_10",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 5466,
+              "fp": 311,
+              "fn": 594,
+              "tn": 2629,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 6060,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.946165830015579,
+            "recall": 0.901980198019802,
+            "f1": 0.9235448170989271,
+            "fvr": 0.09801980198019802,
+            "rolling30Fvr": 0.10068027210884353,
+            "coverage": 100,
+            "updateLatency": 0.11224489795918367,
+            "confirmedChangeCount": 196,
+            "misleadingRecommendations": 32
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 5878,
+              "fp": 127,
+              "fn": 182,
+              "tn": 2812,
+              "wOcc": 0,
+              "wVac": 1
+            },
+            "nOcc": 6060,
+            "nDef": 8999,
+            "nTotal": 9000,
+            "precision": 0.9788509575353872,
+            "recall": 0.96996699669967,
+            "f1": 0.974388727724824,
+            "fvr": 0.030033003300330034,
+            "rolling30Fvr": 0.021768707482993196,
+            "coverage": 99.9888888888889,
+            "updateLatency": 1.4042553191489362,
+            "confirmedChangeCount": 188,
+            "misleadingRecommendations": 5
+          }
+        }
+      },
+      {
+        "seed": 4004,
+        "scenarioId": "S2_10",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 2405,
+              "fp": 640,
+              "fn": 279,
+              "tn": 5676,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 2684,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.7898193760262726,
+            "recall": 0.8960506706408345,
+            "f1": 0.8395880607435853,
+            "fvr": 0.10394932935916543,
+            "rolling30Fvr": 0.11376146788990826,
+            "coverage": 100,
+            "updateLatency": 0.125,
+            "confirmedChangeCount": 184,
+            "misleadingRecommendations": 23
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 2530,
+              "fp": 147,
+              "fn": 152,
+              "tn": 6168,
+              "wOcc": 2,
+              "wVac": 1
+            },
+            "nOcc": 2684,
+            "nDef": 8997,
+            "nTotal": 9000,
+            "precision": 0.9450877848337691,
+            "recall": 0.9433258762117822,
+            "f1": 0.944206008583691,
+            "fvr": 0.05663189269746647,
+            "rolling30Fvr": 0.03302752293577982,
+            "coverage": 99.96666666666667,
+            "updateLatency": 1.4406779661016949,
+            "confirmedChangeCount": 177,
+            "misleadingRecommendations": 1
+          }
+        }
+      },
+      {
+        "seed": 5005,
+        "scenarioId": "S2_10",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 4237,
+              "fp": 423,
+              "fn": 477,
+              "tn": 3863,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 4714,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9092274678111588,
+            "recall": 0.8988120492151039,
+            "f1": 0.9039897589076168,
+            "fvr": 0.10118795078489605,
+            "rolling30Fvr": 0.10018552875695733,
+            "coverage": 100,
+            "updateLatency": 0.1657754010695187,
+            "confirmedChangeCount": 187,
+            "misleadingRecommendations": 13
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 4556,
+              "fp": 132,
+              "fn": 156,
+              "tn": 4150,
+              "wOcc": 2,
+              "wVac": 4
+            },
+            "nOcc": 4714,
+            "nDef": 8994,
+            "nTotal": 9000,
+            "precision": 0.9718430034129693,
+            "recall": 0.966893039049236,
+            "f1": 0.9693617021276595,
+            "fvr": 0.03309291472210437,
+            "rolling30Fvr": 0.022263450834879406,
+            "coverage": 99.93333333333332,
+            "updateLatency": 1.4022346368715084,
+            "confirmedChangeCount": 179,
+            "misleadingRecommendations": 1
+          }
+        }
+      }
+    ],
+    "summary": {
+      "baseline": {
+        "precision": {
+          "mean": 0.8836683907239831,
+          "stdDev": 0.06667479032381719,
+          "definedCount": 5
+        },
+        "recall": {
+          "mean": 0.8971900875280445,
+          "stdDev": 0.00319334256440615,
+          "definedCount": 5
+        },
+        "f1": {
+          "mean": 0.8893907792778377,
+          "stdDev": 0.035275554564367,
+          "definedCount": 5
+        },
+        "fvr": {
+          "mean": 0.10280991247195548,
+          "stdDev": 0.0031933425644061443,
+          "definedCount": 5
+        },
+        "rolling30Fvr": {
+          "mean": 0.10638246424882554,
+          "stdDev": 0.007730914828989375,
+          "definedCount": 5
+        },
+        "coverage": {
+          "mean": 100,
+          "stdDev": 0,
+          "definedCount": 5
+        },
+        "updateLatency": {
+          "mean": 0.13686256320710102,
+          "stdDev": 0.020726145870831592,
+          "definedCount": 5
+        },
+        "misleadingRecommendations": {
+          "mean": 30.2,
+          "stdDev": 12.357184145265457,
+          "definedCount": 5
+        }
+      },
+      "reliabilityAware": {
+        "precision": {
+          "mean": 0.9666998979311376,
+          "stdDev": 0.014121458129542509,
+          "definedCount": 5
+        },
+        "recall": {
+          "mean": 0.9612045678007577,
+          "stdDev": 0.011141607248973076,
+          "definedCount": 5
+        },
+        "f1": {
+          "mean": 0.9639421868399746,
+          "stdDev": 0.012601780968852705,
+          "definedCount": 5
+        },
+        "fvr": {
+          "mean": 0.03878042469262426,
+          "stdDev": 0.011126281113318044,
+          "definedCount": 5
+        },
+        "rolling30Fvr": {
+          "mean": 0.028471352290511183,
+          "stdDev": 0.007054485410604156,
+          "definedCount": 5
+        },
+        "coverage": {
+          "mean": 99.96666666666667,
+          "stdDev": 0.0207869854820826,
+          "definedCount": 5
+        },
+        "updateLatency": {
+          "mean": 1.4098333179354205,
+          "stdDev": 0.03832494067735671,
+          "definedCount": 5
+        },
+        "misleadingRecommendations": {
+          "mean": 3.8,
+          "stdDev": 2.6832815729997477,
+          "definedCount": 5
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "S2_15",
+      "name": "S2 (15%) — Noise Sensitivity",
+      "description": "15% detection error, no outage, 300 ticks",
+      "detectionErrorRate": 0.15,
+      "totalTicks": 300,
+      "globalOutageWindow": null,
+      "zoneOutageWindows": {},
+      "status": "planned"
+    },
+    "seeds": [
+      1001,
+      2002,
+      3003,
+      4004,
+      5005
+    ],
+    "driverRole": "student",
+    "executed": true,
+    "seedRuns": [
+      {
+        "seed": 1001,
+        "scenarioId": "S2_15",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 2757,
+              "fp": 867,
+              "fn": 527,
+              "tn": 4849,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 3284,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.7607615894039735,
+            "recall": 0.8395249695493301,
+            "f1": 0.798204979733642,
+            "fvr": 0.1604750304506699,
+            "rolling30Fvr": 0.1793478260869565,
+            "coverage": 100,
+            "updateLatency": 0.21686746987951808,
+            "confirmedChangeCount": 166,
+            "misleadingRecommendations": 48
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 3112,
+              "fp": 173,
+              "fn": 171,
+              "tn": 5540,
+              "wOcc": 1,
+              "wVac": 3
+            },
+            "nOcc": 3284,
+            "nDef": 8996,
+            "nTotal": 9000,
+            "precision": 0.9473363774733637,
+            "recall": 0.9479134937557112,
+            "f1": 0.9476248477466505,
+            "fvr": 0.05207064555420219,
+            "rolling30Fvr": 0.021739130434782608,
+            "coverage": 99.95555555555555,
+            "updateLatency": 1.6025641025641026,
+            "confirmedChangeCount": 156,
+            "misleadingRecommendations": 2
+          }
+        }
+      },
+      {
+        "seed": 2002,
+        "scenarioId": "S2_15",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 4592,
+              "fp": 575,
+              "fn": 866,
+              "tn": 2967,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 5458,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.8887168569769692,
+            "recall": 0.8413338219127886,
+            "f1": 0.8643764705882353,
+            "fvr": 0.15866617808721142,
+            "rolling30Fvr": 0.18035190615835778,
+            "coverage": 100,
+            "updateLatency": 0.18556701030927836,
+            "confirmedChangeCount": 194,
+            "misleadingRecommendations": 49
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 5222,
+              "fp": 188,
+              "fn": 235,
+              "tn": 3353,
+              "wOcc": 1,
+              "wVac": 1
+            },
+            "nOcc": 5458,
+            "nDef": 8998,
+            "nTotal": 9000,
+            "precision": 0.9652495378927911,
+            "recall": 0.9569360454462159,
+            "f1": 0.9610748136560228,
+            "fvr": 0.04305606449248809,
+            "rolling30Fvr": 0.0689149560117302,
+            "coverage": 99.97777777777777,
+            "updateLatency": 1.6304347826086956,
+            "confirmedChangeCount": 184,
+            "misleadingRecommendations": 11
+          }
+        }
+      },
+      {
+        "seed": 3003,
+        "scenarioId": "S2_15",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 5122,
+              "fp": 438,
+              "fn": 938,
+              "tn": 2502,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 6060,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9212230215827338,
+            "recall": 0.8452145214521453,
+            "f1": 0.8815834767641997,
+            "fvr": 0.1547854785478548,
+            "rolling30Fvr": 0.16054421768707483,
+            "coverage": 100,
+            "updateLatency": 0.13333333333333333,
+            "confirmedChangeCount": 195,
+            "misleadingRecommendations": 44
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 5857,
+              "fp": 185,
+              "fn": 203,
+              "tn": 2754,
+              "wOcc": 0,
+              "wVac": 1
+            },
+            "nOcc": 6060,
+            "nDef": 8999,
+            "nTotal": 9000,
+            "precision": 0.9693809996689838,
+            "recall": 0.9665016501650165,
+            "f1": 0.9679391836060157,
+            "fvr": 0.033498349834983496,
+            "rolling30Fvr": 0.029931972789115645,
+            "coverage": 99.9888888888889,
+            "updateLatency": 1.564516129032258,
+            "confirmedChangeCount": 186,
+            "misleadingRecommendations": 10
+          }
+        }
+      },
+      {
+        "seed": 4004,
+        "scenarioId": "S2_15",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 2272,
+              "fp": 949,
+              "fn": 412,
+              "tn": 5367,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 2684,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.7053710027941633,
+            "recall": 0.8464977645305514,
+            "f1": 0.7695173581710415,
+            "fvr": 0.15350223546944858,
+            "rolling30Fvr": 0.1559633027522936,
+            "coverage": 100,
+            "updateLatency": 0.18032786885245902,
+            "confirmedChangeCount": 183,
+            "misleadingRecommendations": 26
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 2508,
+              "fp": 165,
+              "fn": 174,
+              "tn": 6146,
+              "wOcc": 2,
+              "wVac": 5
+            },
+            "nOcc": 2684,
+            "nDef": 8993,
+            "nTotal": 9000,
+            "precision": 0.9382716049382716,
+            "recall": 0.9351230425055929,
+            "f1": 0.9366946778711484,
+            "fvr": 0.06482861400894188,
+            "rolling30Fvr": 0.04954128440366973,
+            "coverage": 99.92222222222222,
+            "updateLatency": 1.497175141242938,
+            "confirmedChangeCount": 177,
+            "misleadingRecommendations": 2
+          }
+        }
+      },
+      {
+        "seed": 5005,
+        "scenarioId": "S2_15",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 4015,
+              "fp": 650,
+              "fn": 699,
+              "tn": 3636,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 4714,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.8606645230439443,
+            "recall": 0.8517182859567246,
+            "f1": 0.8561680349717452,
+            "fvr": 0.14828171404327534,
+            "rolling30Fvr": 0.14842300556586271,
+            "coverage": 100,
+            "updateLatency": 0.1595744680851064,
+            "confirmedChangeCount": 188,
+            "misleadingRecommendations": 20
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 4547,
+              "fp": 168,
+              "fn": 166,
+              "tn": 4115,
+              "wOcc": 1,
+              "wVac": 3
+            },
+            "nOcc": 4714,
+            "nDef": 8996,
+            "nTotal": 9000,
+            "precision": 0.9643690349946977,
+            "recall": 0.9647782728622958,
+            "f1": 0.9645736105218498,
+            "fvr": 0.035214255409418756,
+            "rolling30Fvr": 0.016697588126159554,
+            "coverage": 99.95555555555555,
+            "updateLatency": 1.4213483146067416,
+            "confirmedChangeCount": 178,
+            "misleadingRecommendations": 3
+          }
+        }
+      }
+    ],
+    "summary": {
+      "baseline": {
+        "precision": {
+          "mean": 0.8273473987603568,
+          "stdDev": 0.09083059081769201,
+          "definedCount": 5
+        },
+        "recall": {
+          "mean": 0.8448578726803081,
+          "stdDev": 0.00476289049755054,
+          "definedCount": 5
+        },
+        "f1": {
+          "mean": 0.8339700640457727,
+          "stdDev": 0.04774313849439395,
+          "definedCount": 5
+        },
+        "fvr": {
+          "mean": 0.155142127319692,
+          "stdDev": 0.004762890497550569,
+          "definedCount": 5
+        },
+        "rolling30Fvr": {
+          "mean": 0.1649260516501091,
+          "stdDev": 0.014298832399540664,
+          "definedCount": 5
+        },
+        "coverage": {
+          "mean": 100,
+          "stdDev": 0,
+          "definedCount": 5
+        },
+        "updateLatency": {
+          "mean": 0.175134030091939,
+          "stdDev": 0.031092206632605455,
+          "definedCount": 5
+        },
+        "misleadingRecommendations": {
+          "mean": 37.4,
+          "stdDev": 13.446189051177289,
+          "definedCount": 5
+        }
+      },
+      "reliabilityAware": {
+        "precision": {
+          "mean": 0.9569215109936214,
+          "stdDev": 0.013414118348832405,
+          "definedCount": 5
+        },
+        "recall": {
+          "mean": 0.9542505009469664,
+          "stdDev": 0.012982238968010006,
+          "definedCount": 5
+        },
+        "f1": {
+          "mean": 0.9555814266803374,
+          "stdDev": 0.01307447184256147,
+          "definedCount": 5
+        },
+        "fvr": {
+          "mean": 0.04573358586000688,
+          "stdDev": 0.012964421120576839,
+          "definedCount": 5
+        },
+        "rolling30Fvr": {
+          "mean": 0.037364986353091545,
+          "stdDev": 0.021623027268227995,
+          "definedCount": 5
+        },
+        "coverage": {
+          "mean": 99.96,
+          "stdDev": 0.025579698740495246,
+          "definedCount": 5
+        },
+        "updateLatency": {
+          "mean": 1.5432076940109472,
+          "stdDev": 0.08449038686108565,
+          "definedCount": 5
+        },
+        "misleadingRecommendations": {
+          "mean": 5.6,
+          "stdDev": 4.505552130427524,
+          "definedCount": 5
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "S2_25",
+      "name": "S2 (25%) — Noise Sensitivity",
+      "description": "25% detection error, no outage, 300 ticks",
+      "detectionErrorRate": 0.25,
+      "totalTicks": 300,
+      "globalOutageWindow": null,
+      "zoneOutageWindows": {},
+      "status": "planned"
+    },
+    "seeds": [
+      1001,
+      2002,
+      3003,
+      4004,
+      5005
+    ],
+    "driverRole": "student",
+    "executed": true,
+    "seedRuns": [
+      {
+        "seed": 1001,
+        "scenarioId": "S2_25",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 2449,
+              "fp": 1437,
+              "fn": 835,
+              "tn": 4279,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 3284,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.6302110138960371,
+            "recall": 0.7457369062119367,
+            "f1": 0.6831241283124128,
+            "fvr": 0.25426309378806333,
+            "rolling30Fvr": 0.26268115942028986,
+            "coverage": 100,
+            "updateLatency": 0.3475609756097561,
+            "confirmedChangeCount": 164,
+            "misleadingRecommendations": 64
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 3049,
+              "fp": 295,
+              "fn": 232,
+              "tn": 5416,
+              "wOcc": 3,
+              "wVac": 5
+            },
+            "nOcc": 3284,
+            "nDef": 8992,
+            "nTotal": 9000,
+            "precision": 0.9117822966507177,
+            "recall": 0.929289850655288,
+            "f1": 0.9204528301886793,
+            "fvr": 0.07064555420219244,
+            "rolling30Fvr": 0.028985507246376812,
+            "coverage": 99.91111111111111,
+            "updateLatency": 2.051948051948052,
+            "confirmedChangeCount": 154,
+            "misleadingRecommendations": 6
+          }
+        }
+      },
+      {
+        "seed": 2002,
+        "scenarioId": "S2_25",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 4053,
+              "fp": 903,
+              "fn": 1405,
+              "tn": 2639,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 5458,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.8177966101694916,
+            "recall": 0.742579699523635,
+            "f1": 0.7783752640676014,
+            "fvr": 0.257420300476365,
+            "rolling30Fvr": 0.26392961876832843,
+            "coverage": 100,
+            "updateLatency": 0.34536082474226804,
+            "confirmedChangeCount": 194,
+            "misleadingRecommendations": 75
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 5103,
+              "fp": 226,
+              "fn": 354,
+              "tn": 3313,
+              "wOcc": 1,
+              "wVac": 3
+            },
+            "nOcc": 5458,
+            "nDef": 8996,
+            "nTotal": 9000,
+            "precision": 0.9575905423156315,
+            "recall": 0.9351291918636614,
+            "f1": 0.9462265900241054,
+            "fvr": 0.06485892268230121,
+            "rolling30Fvr": 0.08357771260997067,
+            "coverage": 99.95555555555555,
+            "updateLatency": 2.0546448087431695,
+            "confirmedChangeCount": 183,
+            "misleadingRecommendations": 12
+          }
+        }
+      },
+      {
+        "seed": 3003,
+        "scenarioId": "S2_25",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 4552,
+              "fp": 731,
+              "fn": 1508,
+              "tn": 2209,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 6060,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.8616316486844596,
+            "recall": 0.7511551155115511,
+            "f1": 0.8026095389226835,
+            "fvr": 0.24884488448844885,
+            "rolling30Fvr": 0.24353741496598638,
+            "coverage": 100,
+            "updateLatency": 0.3299492385786802,
+            "confirmedChangeCount": 197,
+            "misleadingRecommendations": 77
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 5751,
+              "fp": 209,
+              "fn": 309,
+              "tn": 2729,
+              "wOcc": 0,
+              "wVac": 2
+            },
+            "nOcc": 6060,
+            "nDef": 8998,
+            "nTotal": 9000,
+            "precision": 0.9649328859060403,
+            "recall": 0.949009900990099,
+            "f1": 0.9569051580698834,
+            "fvr": 0.05099009900990099,
+            "rolling30Fvr": 0.047619047619047616,
+            "coverage": 99.97777777777777,
+            "updateLatency": 1.9673913043478262,
+            "confirmedChangeCount": 184,
+            "misleadingRecommendations": 14
+          }
+        }
+      },
+      {
+        "seed": 4004,
+        "scenarioId": "S2_25",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 2014,
+              "fp": 1596,
+              "fn": 670,
+              "tn": 4720,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 2684,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.5578947368421052,
+            "recall": 0.7503725782414307,
+            "f1": 0.6399745789640927,
+            "fvr": 0.2496274217585693,
+            "rolling30Fvr": 0.25321100917431194,
+            "coverage": 100,
+            "updateLatency": 0.44808743169398907,
+            "confirmedChangeCount": 183,
+            "misleadingRecommendations": 37
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 2406,
+              "fp": 247,
+              "fn": 276,
+              "tn": 6064,
+              "wOcc": 2,
+              "wVac": 5
+            },
+            "nOcc": 2684,
+            "nDef": 8993,
+            "nTotal": 9000,
+            "precision": 0.9068978514888805,
+            "recall": 0.8970917225950783,
+            "f1": 0.9019681349578258,
+            "fvr": 0.10283159463487332,
+            "rolling30Fvr": 0.07155963302752294,
+            "coverage": 99.92222222222222,
+            "updateLatency": 2.023529411764706,
+            "confirmedChangeCount": 170,
+            "misleadingRecommendations": 4
+          }
+        }
+      },
+      {
+        "seed": 5005,
+        "scenarioId": "S2_25",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 3543,
+              "fp": 1088,
+              "fn": 1171,
+              "tn": 3198,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 4714,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.7650615417836321,
+            "recall": 0.7515910055154857,
+            "f1": 0.7582664526484751,
+            "fvr": 0.2484089944845142,
+            "rolling30Fvr": 0.23376623376623376,
+            "coverage": 100,
+            "updateLatency": 0.31868131868131866,
+            "confirmedChangeCount": 182,
+            "misleadingRecommendations": 36
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 4400,
+              "fp": 265,
+              "fn": 313,
+              "tn": 4018,
+              "wOcc": 1,
+              "wVac": 3
+            },
+            "nOcc": 4714,
+            "nDef": 8996,
+            "nTotal": 9000,
+            "precision": 0.9431939978563773,
+            "recall": 0.9335879482283047,
+            "f1": 0.9383663894220515,
+            "fvr": 0.06639796351294018,
+            "rolling30Fvr": 0.04267161410018553,
+            "coverage": 99.95555555555555,
+            "updateLatency": 2.0114942528735633,
+            "confirmedChangeCount": 174,
+            "misleadingRecommendations": 10
+          }
+        }
+      }
+    ],
+    "summary": {
+      "baseline": {
+        "precision": {
+          "mean": 0.726519110275145,
+          "stdDev": 0.1282399389745743,
+          "definedCount": 5
+        },
+        "recall": {
+          "mean": 0.7482870610008079,
+          "stdDev": 0.003955010514269184,
+          "definedCount": 5
+        },
+        "f1": {
+          "mean": 0.732469992583053,
+          "stdDev": 0.06834237909940137,
+          "definedCount": 5
+        },
+        "fvr": {
+          "mean": 0.25171293899919217,
+          "stdDev": 0.003955010514269204,
+          "definedCount": 5
+        },
+        "rolling30Fvr": {
+          "mean": 0.25142508721903006,
+          "stdDev": 0.012848175616955318,
+          "definedCount": 5
+        },
+        "coverage": {
+          "mean": 100,
+          "stdDev": 0,
+          "definedCount": 5
+        },
+        "updateLatency": {
+          "mean": 0.3579279578612024,
+          "stdDev": 0.05176206452905914,
+          "definedCount": 5
+        },
+        "misleadingRecommendations": {
+          "mean": 57.8,
+          "stdDev": 20.06738647656939,
+          "definedCount": 5
+        }
+      },
+      "reliabilityAware": {
+        "precision": {
+          "mean": 0.9368795148435295,
+          "stdDev": 0.026384566896055586,
+          "definedCount": 5
+        },
+        "recall": {
+          "mean": 0.9288217228664865,
+          "stdDev": 0.019216371055371502,
+          "definedCount": 5
+        },
+        "f1": {
+          "mean": 0.932783820532509,
+          "stdDev": 0.021767934283596996,
+          "definedCount": 5
+        },
+        "fvr": {
+          "mean": 0.07114482680844163,
+          "stdDev": 0.01918696747068184,
+          "definedCount": 5
+        },
+        "rolling30Fvr": {
+          "mean": 0.05488270292062072,
+          "stdDev": 0.022215195819377188,
+          "definedCount": 5
+        },
+        "coverage": {
+          "mean": 99.94444444444443,
+          "stdDev": 0.02721655269758932,
+          "definedCount": 5
+        },
+        "updateLatency": {
+          "mean": 2.021801565935463,
+          "stdDev": 0.03555696815264869,
+          "definedCount": 5
+        },
+        "misleadingRecommendations": {
+          "mean": 9.2,
+          "stdDev": 4.147288270665544,
+          "definedCount": 5
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "S3",
+      "name": "S3 — Global Outage Stress Test",
+      "description": "10% detection error, global outage ticks 100–160, 300 ticks",
+      "detectionErrorRate": 0.1,
+      "totalTicks": 300,
+      "globalOutageWindow": {
+        "startTick": 100,
+        "endTick": 160
+      },
+      "zoneOutageWindows": {},
+      "status": "planned"
+    },
+    "seeds": [
+      1001,
+      2002,
+      3003,
+      4004,
+      5005
+    ],
+    "driverRole": "student",
+    "executed": true,
+    "seedRuns": [
+      {
+        "seed": 1001,
+        "scenarioId": "S3",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 2804,
+              "fp": 572,
+              "fn": 480,
+              "tn": 5144,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 3284,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.830568720379147,
+            "recall": 0.853836784409257,
+            "f1": 0.8420420420420421,
+            "fvr": 0.146163215590743,
+            "rolling30Fvr": 0.10144927536231885,
+            "coverage": 100,
+            "updateLatency": 1.3290322580645162,
+            "confirmedChangeCount": 155,
+            "misleadingRecommendations": 38
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 2852,
+              "fp": 112,
+              "fn": 121,
+              "tn": 4069,
+              "wOcc": 311,
+              "wVac": 1535
+            },
+            "nOcc": 3284,
+            "nDef": 7154,
+            "nTotal": 9000,
+            "precision": 0.9622132253711201,
+            "recall": 0.9593003699966364,
+            "f1": 0.9607545898601988,
+            "fvr": 0.03684531059683313,
+            "rolling30Fvr": 0.02717391304347826,
+            "coverage": 79.48888888888888,
+            "updateLatency": 3.939189189189189,
+            "confirmedChangeCount": 148,
+            "misleadingRecommendations": 6
+          }
+        }
+      },
+      {
+        "seed": 2002,
+        "scenarioId": "S3",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 4346,
+              "fp": 476,
+              "fn": 1112,
+              "tn": 3066,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 5458,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.901285773537951,
+            "recall": 0.7962623671674606,
+            "f1": 0.8455252918287938,
+            "fvr": 0.2037376328325394,
+            "rolling30Fvr": 0.1158357771260997,
+            "coverage": 100,
+            "updateLatency": 2.422222222222222,
+            "confirmedChangeCount": 180,
+            "misleadingRecommendations": 30
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 4102,
+              "fp": 99,
+              "fn": 134,
+              "tn": 2810,
+              "wOcc": 1222,
+              "wVac": 633
+            },
+            "nOcc": 5458,
+            "nDef": 7145,
+            "nTotal": 9000,
+            "precision": 0.9764341823375386,
+            "recall": 0.9683663833805477,
+            "f1": 0.972383548654735,
+            "fvr": 0.024551117625503847,
+            "rolling30Fvr": 0.03812316715542522,
+            "coverage": 79.38888888888889,
+            "updateLatency": 5.006024096385542,
+            "confirmedChangeCount": 166,
+            "misleadingRecommendations": 2
+          }
+        }
+      },
+      {
+        "seed": 3003,
+        "scenarioId": "S3",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 5211,
+              "fp": 521,
+              "fn": 849,
+              "tn": 2419,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 6060,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9091067690160503,
+            "recall": 0.8599009900990099,
+            "f1": 0.883819538670285,
+            "fvr": 0.1400990099009901,
+            "rolling30Fvr": 0.10068027210884353,
+            "coverage": 100,
+            "updateLatency": 1.4207650273224044,
+            "confirmedChangeCount": 183,
+            "misleadingRecommendations": 29
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 4715,
+              "fp": 99,
+              "fn": 150,
+              "tn": 2185,
+              "wOcc": 1195,
+              "wVac": 656
+            },
+            "nOcc": 6060,
+            "nDef": 7149,
+            "nTotal": 9000,
+            "precision": 0.9794349813045284,
+            "recall": 0.9691675231243576,
+            "f1": 0.9742742018803595,
+            "fvr": 0.024752475247524754,
+            "rolling30Fvr": 0.021768707482993196,
+            "coverage": 79.43333333333334,
+            "updateLatency": 3.872093023255814,
+            "confirmedChangeCount": 172,
+            "misleadingRecommendations": 5
+          }
+        }
+      },
+      {
+        "seed": 4004,
+        "scenarioId": "S3",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 2204,
+              "fp": 772,
+              "fn": 480,
+              "tn": 5544,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 2684,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.7405913978494624,
+            "recall": 0.8211624441132638,
+            "f1": 0.7787985865724382,
+            "fvr": 0.17883755588673622,
+            "rolling30Fvr": 0.11376146788990826,
+            "coverage": 100,
+            "updateLatency": 1.3550295857988166,
+            "confirmedChangeCount": 169,
+            "misleadingRecommendations": 20
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 2201,
+              "fp": 116,
+              "fn": 116,
+              "tn": 4718,
+              "wOcc": 367,
+              "wVac": 1482
+            },
+            "nOcc": 2684,
+            "nDef": 7151,
+            "nTotal": 9000,
+            "precision": 0.9499352611135089,
+            "recall": 0.9499352611135089,
+            "f1": 0.9499352611135089,
+            "fvr": 0.043219076005961254,
+            "rolling30Fvr": 0.03302752293577982,
+            "coverage": 79.45555555555556,
+            "updateLatency": 3.037974683544304,
+            "confirmedChangeCount": 158,
+            "misleadingRecommendations": 1
+          }
+        }
+      },
+      {
+        "seed": 5005,
+        "scenarioId": "S3",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 3973,
+              "fp": 810,
+              "fn": 741,
+              "tn": 3476,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 4714,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.8306502195274932,
+            "recall": 0.8428086550700042,
+            "f1": 0.8366852690323261,
+            "fvr": 0.15719134492999576,
+            "rolling30Fvr": 0.10018552875695733,
+            "coverage": 100,
+            "updateLatency": 2.310734463276836,
+            "confirmedChangeCount": 177,
+            "misleadingRecommendations": 12
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 3757,
+              "fp": 105,
+              "fn": 120,
+              "tn": 3161,
+              "wOcc": 837,
+              "wVac": 1020
+            },
+            "nOcc": 4714,
+            "nDef": 7143,
+            "nTotal": 9000,
+            "precision": 0.9728120145002589,
+            "recall": 0.9690482331699768,
+            "f1": 0.9709264762889263,
+            "fvr": 0.025456088247772592,
+            "rolling30Fvr": 0.022263450834879406,
+            "coverage": 79.36666666666666,
+            "updateLatency": 4.754601226993865,
+            "confirmedChangeCount": 163,
+            "misleadingRecommendations": 1
+          }
+        }
+      }
+    ],
+    "summary": {
+      "baseline": {
+        "precision": {
+          "mean": 0.8424405760620208,
+          "stdDev": 0.06811818244071266,
+          "definedCount": 5
+        },
+        "recall": {
+          "mean": 0.8347942481717989,
+          "stdDev": 0.026113834121530607,
+          "definedCount": 5
+        },
+        "f1": {
+          "mean": 0.837374145629177,
+          "stdDev": 0.03767285377366225,
+          "definedCount": 5
+        },
+        "fvr": {
+          "mean": 0.1652057518282009,
+          "stdDev": 0.026113834121530594,
+          "definedCount": 5
+        },
+        "rolling30Fvr": {
+          "mean": 0.10638246424882554,
+          "stdDev": 0.007730914828989375,
+          "definedCount": 5
+        },
+        "coverage": {
+          "mean": 100,
+          "stdDev": 0,
+          "definedCount": 5
+        },
+        "updateLatency": {
+          "mean": 1.7675567113369592,
+          "stdDev": 0.5491757002247616,
+          "definedCount": 5
+        },
+        "misleadingRecommendations": {
+          "mean": 25.8,
+          "stdDev": 10.009995004993758,
+          "definedCount": 5
+        }
+      },
+      "reliabilityAware": {
+        "precision": {
+          "mean": 0.9681659329253909,
+          "stdDev": 0.012090632692836773,
+          "definedCount": 5
+        },
+        "recall": {
+          "mean": 0.9631635541570056,
+          "stdDev": 0.0084802483907832,
+          "definedCount": 5
+        },
+        "f1": {
+          "mean": 0.9656548155595457,
+          "stdDev": 0.01022835128876932,
+          "definedCount": 5
+        },
+        "fvr": {
+          "mean": 0.030964813544719118,
+          "stdDev": 0.008585189149184408,
+          "definedCount": 5
+        },
+        "rolling30Fvr": {
+          "mean": 0.028471352290511183,
+          "stdDev": 0.007054485410604156,
+          "definedCount": 5
+        },
+        "coverage": {
+          "mean": 79.42666666666666,
+          "stdDev": 0.04944132324730544,
+          "definedCount": 5
+        },
+        "updateLatency": {
+          "mean": 4.121976443873743,
+          "stdDev": 0.7830496614043007,
+          "definedCount": 5
+        },
+        "misleadingRecommendations": {
+          "mean": 3,
+          "stdDev": 2.345207879911715,
+          "definedCount": 5
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "S4",
+      "name": "S4 — Zone B Camera Failure Test",
+      "description": "10% detection error, Zone B outage ticks 100–160, 300 ticks",
+      "detectionErrorRate": 0.1,
+      "totalTicks": 300,
+      "globalOutageWindow": null,
+      "zoneOutageWindows": {
+        "B": {
+          "startTick": 100,
+          "endTick": 160
+        }
+      },
+      "status": "planned"
+    },
+    "seeds": [
+      1001,
+      2002,
+      3003,
+      4004,
+      5005
+    ],
+    "driverRole": "student",
+    "executed": true,
+    "seedRuns": [
+      {
+        "seed": 1001,
+        "scenarioId": "S4",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 2841,
+              "fp": 590,
+              "fn": 443,
+              "tn": 5126,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 3284,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.8280384727484699,
+            "recall": 0.8651035322777101,
+            "f1": 0.8461653015636635,
+            "fvr": 0.1348964677222899,
+            "rolling30Fvr": 0.10144927536231885,
+            "coverage": 100,
+            "updateLatency": 0.9813664596273292,
+            "confirmedChangeCount": 161,
+            "misleadingRecommendations": 38
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 3012,
+              "fp": 128,
+              "fn": 135,
+              "tn": 5206,
+              "wOcc": 137,
+              "wVac": 382
+            },
+            "nOcc": 3284,
+            "nDef": 8481,
+            "nTotal": 9000,
+            "precision": 0.9592356687898089,
+            "recall": 0.9571020019065777,
+            "f1": 0.9581676475266422,
+            "fvr": 0.04110840438489647,
+            "rolling30Fvr": 0.02717391304347826,
+            "coverage": 94.23333333333333,
+            "updateLatency": 2.9215686274509802,
+            "confirmedChangeCount": 153,
+            "misleadingRecommendations": 6
+          }
+        }
+      },
+      {
+        "seed": 2002,
+        "scenarioId": "S4",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 4683,
+              "fp": 372,
+              "fn": 775,
+              "tn": 3170,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 5458,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9264094955489615,
+            "recall": 0.8580065958226457,
+            "f1": 0.8908969846856273,
+            "fvr": 0.14199340417735434,
+            "rolling30Fvr": 0.1158357771260997,
+            "coverage": 100,
+            "updateLatency": 0.7409326424870466,
+            "confirmedChangeCount": 193,
+            "misleadingRecommendations": 30
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 4882,
+              "fp": 116,
+              "fn": 174,
+              "tn": 3309,
+              "wOcc": 402,
+              "wVac": 117
+            },
+            "nOcc": 5458,
+            "nDef": 8481,
+            "nTotal": 9000,
+            "precision": 0.9767907162865146,
+            "recall": 0.9655854430379747,
+            "f1": 0.9711557589019296,
+            "fvr": 0.03187980945401246,
+            "rolling30Fvr": 0.03812316715542522,
+            "coverage": 94.23333333333333,
+            "updateLatency": 2.4086021505376345,
+            "confirmedChangeCount": 186,
+            "misleadingRecommendations": 2
+          }
+        }
+      },
+      {
+        "seed": 3003,
+        "scenarioId": "S4",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 5325,
+              "fp": 393,
+              "fn": 735,
+              "tn": 2547,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 6060,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.9312696747114375,
+            "recall": 0.8787128712871287,
+            "f1": 0.9042282221090168,
+            "fvr": 0.12128712871287128,
+            "rolling30Fvr": 0.10068027210884353,
+            "coverage": 100,
+            "updateLatency": 0.4895833333333333,
+            "confirmedChangeCount": 192,
+            "misleadingRecommendations": 29
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 5588,
+              "fp": 116,
+              "fn": 183,
+              "tn": 2595,
+              "wOcc": 289,
+              "wVac": 229
+            },
+            "nOcc": 6060,
+            "nDef": 8482,
+            "nTotal": 9000,
+            "precision": 0.979663394109397,
+            "recall": 0.9682897244844915,
+            "f1": 0.9739433551198257,
+            "fvr": 0.030198019801980197,
+            "rolling30Fvr": 0.021768707482993196,
+            "coverage": 94.24444444444444,
+            "updateLatency": 2.2131147540983607,
+            "confirmedChangeCount": 183,
+            "misleadingRecommendations": 5
+          }
+        }
+      },
+      {
+        "seed": 4004,
+        "scenarioId": "S4",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 2368,
+              "fp": 686,
+              "fn": 316,
+              "tn": 5630,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 2684,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.7753765553372626,
+            "recall": 0.8822652757078987,
+            "f1": 0.825374695015685,
+            "fvr": 0.11773472429210134,
+            "rolling30Fvr": 0.11376146788990826,
+            "coverage": 100,
+            "updateLatency": 0.6153846153846154,
+            "confirmedChangeCount": 182,
+            "misleadingRecommendations": 20
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 2458,
+              "fp": 144,
+              "fn": 154,
+              "tn": 5723,
+              "wOcc": 72,
+              "wVac": 449
+            },
+            "nOcc": 2684,
+            "nDef": 8479,
+            "nTotal": 9000,
+            "precision": 0.9446579554189085,
+            "recall": 0.94104134762634,
+            "f1": 0.9428461833525125,
+            "fvr": 0.05737704918032787,
+            "rolling30Fvr": 0.03302752293577982,
+            "coverage": 94.21111111111111,
+            "updateLatency": 1.9653179190751444,
+            "confirmedChangeCount": 173,
+            "misleadingRecommendations": 1
+          }
+        }
+      },
+      {
+        "seed": 5005,
+        "scenarioId": "S4",
+        "totalTicks": 300,
+        "driverRole": "student",
+        "metrics": {
+          "baseline": {
+            "counts": {
+              "tp": 4169,
+              "fp": 614,
+              "fn": 545,
+              "tn": 3672,
+              "wOcc": 0,
+              "wVac": 0
+            },
+            "nOcc": 4714,
+            "nDef": 9000,
+            "nTotal": 9000,
+            "precision": 0.8716286849257788,
+            "recall": 0.8843869325413661,
+            "f1": 0.8779614615141623,
+            "fvr": 0.11561306745863385,
+            "rolling30Fvr": 0.10018552875695733,
+            "coverage": 100,
+            "updateLatency": 1.027027027027027,
+            "confirmedChangeCount": 185,
+            "misleadingRecommendations": 12
+          },
+          "reliabilityAware": {
+            "counts": {
+              "tp": 4376,
+              "fp": 130,
+              "fn": 149,
+              "tn": 3813,
+              "wOcc": 189,
+              "wVac": 343
+            },
+            "nOcc": 4714,
+            "nDef": 8468,
+            "nTotal": 9000,
+            "precision": 0.9711495783399912,
+            "recall": 0.9670718232044199,
+            "f1": 0.9691064112501384,
+            "fvr": 0.031607976240984305,
+            "rolling30Fvr": 0.022263450834879406,
+            "coverage": 94.08888888888889,
+            "updateLatency": 2.462857142857143,
+            "confirmedChangeCount": 175,
+            "misleadingRecommendations": 4
+          }
+        }
+      }
+    ],
+    "summary": {
+      "baseline": {
+        "precision": {
+          "mean": 0.866544576654382,
+          "stdDev": 0.06631991242936949,
+          "definedCount": 5
+        },
+        "recall": {
+          "mean": 0.8736950415273499,
+          "stdDev": 0.011542155590262027,
+          "definedCount": 5
+        },
+        "f1": {
+          "mean": 0.868925332977631,
+          "stdDev": 0.032501446796975086,
+          "definedCount": 5
+        },
+        "fvr": {
+          "mean": 0.12630495847265014,
+          "stdDev": 0.011542155590262036,
+          "definedCount": 5
+        },
+        "rolling30Fvr": {
+          "mean": 0.10638246424882554,
+          "stdDev": 0.007730914828989375,
+          "definedCount": 5
+        },
+        "coverage": {
+          "mean": 100,
+          "stdDev": 0,
+          "definedCount": 5
+        },
+        "updateLatency": {
+          "mean": 0.7708588155718703,
+          "stdDev": 0.23136514454094237,
+          "definedCount": 5
+        },
+        "misleadingRecommendations": {
+          "mean": 25.8,
+          "stdDev": 10.009995004993758,
+          "definedCount": 5
+        }
+      },
+      "reliabilityAware": {
+        "precision": {
+          "mean": 0.9662994625889241,
+          "stdDev": 0.01440864938202135,
+          "definedCount": 5
+        },
+        "recall": {
+          "mean": 0.9598180680519606,
+          "stdDev": 0.011375310830917836,
+          "definedCount": 5
+        },
+        "f1": {
+          "mean": 0.9630438712302098,
+          "stdDev": 0.012777715125991308,
+          "definedCount": 5
+        },
+        "fvr": {
+          "mean": 0.038434251812440264,
+          "stdDev": 0.011438694578481845,
+          "definedCount": 5
+        },
+        "rolling30Fvr": {
+          "mean": 0.028471352290511183,
+          "stdDev": 0.007054485410604156,
+          "definedCount": 5
+        },
+        "coverage": {
+          "mean": 94.20222222222222,
+          "stdDev": 0.06450189010533286,
+          "definedCount": 5
+        },
+        "updateLatency": {
+          "mean": 2.3942921188038526,
+          "stdDev": 0.3534722611525787,
+          "definedCount": 5
+        },
+        "misleadingRecommendations": {
+          "mean": 3.6,
+          "stdDev": 2.073644135332772,
+          "definedCount": 5
+        }
+      }
+    }
+  }
+]

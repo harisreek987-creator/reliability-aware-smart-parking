@@ -1,0 +1,1185 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reliability-Aware Parking Occupancy — Simulation Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0F2744',
+        'teal-accent': '#0D9488',
+        'teal-soft': '#CCFBF1',
+        'available': '#15803D',
+        'available-bg': '#DCFCE7',
+        'available-border': '#86EFAC',
+        'occupied': '#475569',
+        'occupied-bg': '#F1F5F9',
+        'occupied-border': '#CBD5E1',
+        'uncertain': '#B45309',
+        'uncertain-bg': '#FEF3C7',
+        'uncertain-border': '#FCD34D',
+        'stale': '#C2410C',
+        'stale-bg': '#FFEDD5',
+        'stale-border': '#FDBA74',
+        'offline': '#F8FAFC',
+        'offline-bg': '#334155',
+        'offline-border': '#1E293B',
+        'light-primary': '#005C55',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F766E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0F2744',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#0F2744',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDD5',
+        'light-on-tertiary-container': '#7C2D12',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F2744',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F2744',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#5EEAD4',
+        'light-shadow': '#0F172A',
+        'light-scrim': '#0F172A',
+        'dark-primary': '#5EEAD4',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#CCFBF1',
+        'dark-secondary': '#93C5FD',
+        'dark-on-secondary': '#0F2744',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#FDBA74',
+        'dark-on-tertiary': '#431407',
+        'dark-tertiary-container': '#7C2D12',
+        'dark-on-tertiary-container': '#FFEDD5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0F172A',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#020617',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-surface-container-highest': '#64748B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#0F766E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=Schibsted+Grotesk:wght@600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP HEADER -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="radar" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-navy text-balance leading-tight">
+              Reliability-Aware Parking Occupancy
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Simulation Console · Engineering Block, North Lot · 30 spaces
+            </p>
+          </div>
+        </div>
+
+        <!-- Status, Tick Counter, Seed Indicator -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span id="sim-status-badge" data-component-id="badge-sim-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-available-bg text-available border border-available-border">
+            <span id="sim-status-dot" class="w-2 h-2 rounded-full bg-available"></span>
+            <span id="sim-status-text" data-design-text-token="label-sm" class="font-label text-label-sm">Running</span>
+          </span>
+
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-navy">
+            <i data-lucide="activity" class="w-3.5 h-3.5 text-light-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tick</span>
+            <span id="tick-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy tabular-nums">0142</span>
+          </div>
+
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-navy">
+            <i data-lucide="hash" class="w-3.5 h-3.5 text-light-on-surface-variant" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Seed</span>
+            <span id="seed-indicator" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy tabular-nums">4096</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN TWO-COLUMN WORKSPACE -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+        <!-- LEFT SIDE: RESEARCHER SIMULATION CONSOLE (58% / 7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+
+          <!-- SIMULATION CONTROLS CARD -->
+          <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md" aria-labelledby="controls-heading">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm mb-gutter-sm border-b border-light-outline-variant">
+              <div class="flex items-baseline gap-gutter-sm">
+                <h2 id="controls-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-navy">
+                  Simulation Controls
+                </h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline">
+                  Playback, fault injection &amp; inference mode
+                </span>
+              </div>
+              <!-- Compact Scenario Preset Selector -->
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant hidden sm:inline">Preset:</span>
+                <div class="inline-flex rounded bg-light-surface-container-low p-0.5 border border-light-outline-variant" role="group" aria-label="Scenario preset">
+                  <button type="button" data-preset="normal" class="preset-btn px-2 py-0.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">Normal Operation</button>
+                  <button type="button" data-preset="errors" class="preset-btn px-2 py-0.5 rounded-sm text-light-on-surface-variant hover:text-navy font-label text-label-sm transition-colors duration-state-change">Detection Errors</button>
+                  <button type="button" data-preset="outage" class="preset-btn px-2 py-0.5 rounded-sm text-light-on-surface-variant hover:text-navy font-label text-label-sm transition-colors duration-state-change">Network Outage</button>
+                </div>
+              </div>
+            </header>
+
+            <!-- Playback & Speed Row -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm mb-gutter-sm">
+              <!-- Start / Pause / Reset -->
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Playback Controls</span>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <button id="btn-start" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+                    <i data-lucide="play" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Start</span>
+                  </button>
+
+                  <button id="btn-pause" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-navy hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+                    <i data-lucide="pause" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Pause</span>
+                  </button>
+
+                  <button id="btn-reset" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-navy hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Reset</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Simulation Speed Selector -->
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Simulation Speed</span>
+                <div class="inline-flex rounded bg-light-surface-container-low p-0.5 border border-light-outline-variant w-fit" role="group" aria-label="Simulation speed">
+                  <button type="button" data-speed="1" class="speed-btn px-gutter-md py-1 rounded-sm bg-light-primary text-light-on-primary font-mono text-mono-sm transition-colors duration-state-change">1x</button>
+                  <button type="button" data-speed="2" class="speed-btn px-gutter-md py-1 rounded-sm text-light-on-surface-variant hover:text-navy font-mono text-mono-sm transition-colors duration-state-change">2x</button>
+                  <button type="button" data-speed="4" class="speed-btn px-gutter-md py-1 rounded-sm text-light-on-surface-variant hover:text-navy font-mono text-mono-sm transition-colors duration-state-change">4x</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Seed Input & Data Source Selector -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm mb-gutter-sm">
+              <!-- Random Seed Input -->
+              <div class="flex flex-col gap-1">
+                <label for="seed-input" data-design-text-token="label-md" class="font-label text-label-md text-navy">
+                  Random Seed
+                </label>
+                <div class="flex items-center gap-gutter-xs">
+                  <input id="seed-input" type="number" value="4096" min="1" max="99999" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-1 font-mono text-mono-md text-navy focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <button id="btn-apply-seed" type="button" class="px-gutter-md py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-navy hover:bg-light-surface-container font-label text-label-md shrink-0 transition-colors duration-state-change">
+                    Apply
+                  </button>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Reproducible arrival &amp; noise sequence.
+                </p>
+              </div>
+
+              <!-- Driver App Data Source Selector + Tooltip -->
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Driver App Data Source</span>
+                  <div class="relative group inline-flex items-center">
+                    <button type="button" aria-label="Driver App Data Source info" class="text-light-on-surface-variant hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent rounded-full">
+                      <i data-lucide="info" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                    <div role="tooltip" class="hidden group-hover:block group-focus-within:block absolute left-0 bottom-full mb-1.5 w-56 p-2 rounded bg-light-inverse-surface text-light-inverse-on-surface font-body text-body-sm shadow-md z-40">
+                      Reliability-Aware filters noisy frames and flags uncertain/stale bays; Baseline forwards raw CV detections.
+                    </div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 rounded bg-light-surface-container-low p-0.5 border border-light-outline-variant" role="group" aria-label="Driver app data source">
+                  <button id="src-reliability" type="button" class="px-gutter-sm py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change text-center">
+                    Reliability-Aware
+                  </button>
+                  <button id="src-baseline" type="button" class="px-gutter-sm py-1 rounded-sm text-light-on-surface-variant hover:text-navy font-label text-label-md transition-colors duration-state-change text-center">
+                    Baseline
+                  </button>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Switches phone feed between filtered &amp; raw CV output.
+                </p>
+              </div>
+            </div>
+
+            <!-- Detection Error Rate Slider & Outage Controls -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm mb-gutter-sm">
+              <!-- Detection Error Rate Slider + Tooltip -->
+              <div class="px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1">
+                <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Detection Error Rate</span>
+                      <div class="relative group inline-flex items-center">
+                        <button type="button" aria-label="Detection Error Rate info" class="text-light-on-surface-variant hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent rounded-full">
+                          <i data-lucide="info" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        </button>
+                        <div role="tooltip" class="hidden group-hover:block group-focus-within:block absolute left-0 bottom-full mb-1.5 w-56 p-2 rounded bg-light-inverse-surface text-light-inverse-on-surface font-body text-body-sm shadow-md z-40">
+                          Injects per-frame computer-vision misclassification noise (e.g., shadows or occlusion causing false-vacant reads).
+                        </div>
+                      </div>
+                    </div>
+                    <span id="error-rate-value" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">10%</span>
+                  </div>
+                  <input id="error-rate-slider" type="range" min="0" max="40" value="10" step="1" class="w-full h-1.5 bg-light-surface-container rounded-full accent-light-primary cursor-pointer">
+                  <div class="flex items-center justify-between text-light-on-surface-variant">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">0%</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">20%</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">40%</span>
+                  </div>
+                </label>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  False-vacant / false-occupied frame probability.
+                </p>
+              </div>
+
+              <!-- Global Network Outage & Individual Camera/Zone Outages + Tooltip -->
+              <div class="px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col justify-between gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-1.5">
+                    <i data-lucide="wifi-off" class="w-4 h-4 text-stale shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Global Network Outage</span>
+                    <div class="relative group inline-flex items-center">
+                      <button type="button" aria-label="Camera and Network Outage info" class="text-light-on-surface-variant hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent rounded-full">
+                        <i data-lucide="info" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      </button>
+                      <div role="tooltip" class="hidden group-hover:block group-focus-within:block right-0 bottom-full mb-1.5 absolute w-60 p-2 rounded bg-light-inverse-surface text-light-inverse-on-surface font-body text-body-sm shadow-md z-40">
+                        Global Network Outage severs the lot gateway (all feeds offline/stale). Zone pills disable individual zone cameras.
+                      </div>
+                    </div>
+                  </div>
+                  <button id="outage-toggle" type="button" role="switch" aria-checked="false" aria-label="Global Network Outage" class="relative inline-flex h-5 w-10 shrink-0 items-center rounded-full bg-light-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+                    <span id="outage-thumb" class="inline-block h-4 w-4 translate-x-0.5 rounded-full bg-light-surface-container-lowest shadow-sm transition-transform duration-state-change"></span>
+                  </button>
+                </div>
+
+                <!-- Individual Camera / Zone Outage Pills -->
+                <div class="flex items-center justify-between gap-1 pt-1 border-t border-light-outline-variant">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Camera Outages:</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-zone-cam="A" class="zone-cam-btn px-2 py-0.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-navy font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">Zone A</button>
+                    <button type="button" data-zone-cam="B" class="zone-cam-btn px-2 py-0.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-navy font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">Zone B</button>
+                    <button type="button" data-zone-cam="C" class="zone-cam-btn px-2 py-0.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-navy font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">Zone C</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collapsible Advanced Settings -->
+            <div class="border border-light-outline-variant rounded-md bg-light-surface-container-lowest overflow-hidden">
+              <button id="advanced-toggle-btn" type="button" aria-expanded="false" aria-controls="advanced-settings-panel" class="w-full px-gutter-md py-1.5 flex items-center justify-between text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm">
+                  <i data-lucide="sliders-horizontal" class="w-4 h-4 text-light-primary" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Advanced Settings</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline">
+                    Verification window, stale TTL &amp; hysteresis
+                  </span>
+                </div>
+                <i id="advanced-chevron" data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-variant transition-transform duration-state-change" aria-hidden="true"></i>
+              </button>
+
+              <div id="advanced-settings-panel" class="hidden border-t border-light-outline-variant p-gutter-sm bg-light-surface-container-low">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                  <div class="flex flex-col gap-0.5">
+                    <label for="adv-window" data-design-text-token="label-sm" class="font-label text-label-sm text-navy">Window (ticks)</label>
+                    <input id="adv-window" type="number" value="6" min="2" max="20" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-1 font-mono text-mono-sm text-navy">
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <label for="adv-stale" data-design-text-token="label-sm" class="font-label text-label-sm text-navy">Stale TTL (s)</label>
+                    <input id="adv-stale" type="number" value="15" min="5" max="60" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-1 font-mono text-mono-sm text-navy">
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <label for="adv-conf" data-design-text-token="label-sm" class="font-label text-label-sm text-navy">Hysteresis (%)</label>
+                    <input id="adv-conf" type="number" value="78" min="50" max="99" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-1 font-mono text-mono-sm text-navy">
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <label for="adv-arrival" data-design-text-token="label-sm" class="font-label text-label-sm text-navy">Arrival (veh/m)</label>
+                    <input id="adv-arrival" type="number" value="4.2" step="0.2" min="0.5" max="15" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-1 font-mono text-mono-sm text-navy">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- METRICS COMPARISON SECTION (Dynamic-Ready Slots) -->
+          <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md" aria-labelledby="metrics-heading">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-xs mb-gutter-sm border-b border-light-outline-variant">
+              <div class="flex items-baseline gap-gutter-sm">
+                <h2 id="metrics-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-navy">
+                  Evaluation Metrics Comparison
+                </h2>
+                <span id="metrics-status-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline">
+                  Dynamic run slots · awaiting simulation output
+                </span>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-gutter-xs">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-light-surface-container-highest"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Baseline</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-light-primary"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy">Reliability-Aware</span>
+                </span>
+              </div>
+            </header>
+
+            <!-- Column Headers -->
+            <div class="hidden sm:grid grid-cols-12 gap-gutter-sm px-gutter-sm pb-1 text-light-on-surface-variant border-b border-light-outline-variant mb-1.5">
+              <div class="col-span-4"><span data-design-text-token="label-sm" class="font-label text-label-sm">Metric</span></div>
+              <div class="col-span-2 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm">Baseline</span></div>
+              <div class="col-span-2 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Reliability-Aware</span></div>
+              <div class="col-span-4"><span data-design-text-token="label-sm" class="font-label text-label-sm">Comparison</span></div>
+            </div>
+
+            <!-- Metric Rows (Dynamic-ready slots initialized to —) -->
+            <div class="flex flex-col gap-1.5">
+
+              <!-- Precision -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-xs sm:gap-gutter-sm items-center px-gutter-sm py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+                <div class="sm:col-span-4 flex items-center gap-gutter-xs">
+                  <i data-lucide="crosshair" class="w-3.5 h-3.5 text-light-primary shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Precision</span>
+                </div>
+                <div class="sm:col-span-2 sm:text-right flex justify-between sm:block">
+                  <span class="sm:hidden font-label text-label-sm text-light-on-surface-variant">Baseline:</span>
+                  <span id="m-precision-base" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—</span>
+                </div>
+                <div class="sm:col-span-2 sm:text-right flex justify-between sm:block">
+                  <span class="sm:hidden font-label text-label-sm text-light-primary">RA:</span>
+                  <span id="m-precision-ra" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">—</span>
+                </div>
+                <div class="sm:col-span-4 flex flex-col gap-1">
+                  <div class="h-1.5 w-full rounded-full bg-light-surface-container overflow-hidden">
+                    <div id="bar-precision-base" class="h-full bg-light-surface-container-highest rounded-full" style="width: 0%;"></div>
+                  </div>
+                  <div class="h-1.5 w-full rounded-full bg-light-surface-container overflow-hidden">
+                    <div id="bar-precision-ra" class="h-full bg-light-primary rounded-full" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recall -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-xs sm:gap-gutter-sm items-center px-gutter-sm py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+                <div class="sm:col-span-4 flex items-center gap-gutter-xs">
+                  <i data-lucide="scan-search" class="w-3.5 h-3.5 text-light-primary shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Recall</span>
+                </div>
+                <div class="sm:col-span-2 sm:text-right flex justify-between sm:block">
+                  <span class="sm:hidden font-label text-label-sm text-light-on-surface-variant">Baseline:</span>
+                  <span id="m-recall-base" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—</span>
+                </div>
+                <div class="sm:col-span-2 sm:text-right flex justify-between sm:block">
+                  <span class="sm:hidden font-label text-label-sm text-light-primary">RA:</span>
+                  <span id="m-recall-ra" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">—</span>
+                </div>
+                <div class="sm:col-span-4 flex flex-col gap-1">
+                  <div class="h-1.5 w-full rounded-full bg-light-surface-container overflow-hidden">
+                    <div id="bar-recall-base" class="h-full bg-light-surface-container-highest rounded-full" style="width: 0%;"></div>
+                  </div>
+                  <div class="h-1.5 w-full rounded-full bg-light-surface-container overflow-hidden">
+                    <div id="bar-recall-ra" class="h-full bg-light-primary rounded-full" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- F1-score -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-xs sm:gap-gutter-sm items-center px-gutter-sm py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+                <div class="sm:col-span-4 flex items-center gap-gutter-xs">
+                  <i data-lucide="gauge" class="w-3.5 h-3.5 text-light-primary shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy">F1-score</span>
+                </div>
+                <div class="sm:col-span-2 sm:text-right flex justify-between sm:block">
+                  <span class="sm:hidden font-label text-label-sm text-light-on-surface-variant">Baseline:</span>
+                  <span id="m-f1-base" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—</span>
+                </div>
+                <div class="sm:col-span-2 sm:text-right flex justify-between sm:block">
+                  <span class="sm:hidden font-label text-label-sm text-light-primary">RA:</span>
+                  <span id="m-f1-ra" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">—</span>
+                </div>
+                <div class="sm:col-span-4 flex flex-col gap-1">
+                  <div class="h-1.5 w-full rounded-full bg-light-surface-container overflow-hidden">
+                    <div id="bar-f1-base" class="h-full bg-light-surface-container-highest rounded-full" style="width: 0%;"></div>
+                  </div>
+                  <div class="h-1.5 w-full rounded-full bg-light-surface-container overflow-hidden">
+                    <div id="bar-f1-ra" class="h-full bg-light-primary rounded-full" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- False-Vacant Rate -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-xs sm:gap-gutter-sm items-center px-gutter-sm py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+                <div class="sm:col-span-4 flex items-center gap-gutter-xs">
+                  <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-uncertain shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy">False-Vacant Rate</span>
+                </div>
+                <div class="sm:col-span-2 sm:text-right flex justify-between sm:block">
+                  <span class="sm:hidden font-label text-label-sm text-light-on-surface-variant">Baseline:</span>
+                  <span id="m-fvr-base" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-stale tabular-nums">—</span>
+                </div>
+                <div class="sm:col-span-2 sm:text-right flex justify-between sm:block">
+                  <span class="sm:hidden font-label text-label-sm text-light-primary">RA:</span>
+                  <span id="m-fvr-ra" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-available tabular-nums">—</span>
+                </div>
+                <div class="sm:col-span-4 flex flex-col gap-1">
+                  <div class="h-1.5 w-full rounded-full bg-light-surface-container overflow-hidden">
+                    <div id="bar-fvr-base" class="h-full bg-stale rounded-full" style="width: 0%;"></div>
+                  </div>
+                  <div class="h-1.5 w-full rounded-full bg-light-surface-container overflow-hidden">
+                    <div id="bar-fvr-ra" class="h-full bg-available rounded-full" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Coverage -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-xs sm:gap-gutter-sm items-center px-gutter-sm py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+                <div class="sm:col-span-4 flex items-center gap-gutter-xs">
+                  <i data-lucide="layers" class="w-3.5 h-3.5 text-light-primary shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Coverage</span>
+                </div>
+                <div class="sm:col-span-2 sm:text-right flex justify-between sm:block">
+                  <span class="sm:hidden font-label text-label-sm text-light-on-surface-variant">Baseline:</span>
+                  <span id="m-cov-base" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—</span>
+                </div>
+                <div class="sm:col-span-2 sm:text-right flex justify-between sm:block">
+                  <span class="sm:hidden font-label text-label-sm text-light-primary">RA:</span>
+                  <span id="m-cov-ra" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">—</span>
+                </div>
+                <div class="sm:col-span-4 flex flex-col gap-1">
+                  <div class="h-1.5 w-full rounded-full bg-light-surface-container overflow-hidden">
+                    <div id="bar-cov-base" class="h-full bg-light-surface-container-highest rounded-full" style="width: 0%;"></div>
+                  </div>
+                  <div class="h-1.5 w-full rounded-full bg-light-surface-container overflow-hidden">
+                    <div id="bar-cov-ra" class="h-full bg-light-primary rounded-full" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Update Latency & Misleading Recommendations Compact Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-0.5">
+                <div class="px-gutter-sm py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                  <div class="flex items-center gap-gutter-xs">
+                    <i data-lucide="timer" class="w-3.5 h-3.5 text-light-primary shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Update Latency</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-sm">
+                    <span id="m-lat-base" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—</span>
+                    <span id="m-lat-ra" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">—</span>
+                  </div>
+                </div>
+
+                <div class="px-gutter-sm py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                  <div class="flex items-center gap-gutter-xs">
+                    <i data-lucide="navigation-off" class="w-3.5 h-3.5 text-stale shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Misleading Recommendations</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-sm">
+                    <span id="m-mis-base" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-stale tabular-nums">—</span>
+                    <span id="m-mis-ra" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-available tabular-nums">—</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT SIDE: DRIVER-FACING MOBILE PHONE PREVIEW (42-45% / 5 cols) -->
+        <aside class="lg:col-span-5 flex flex-col items-center" aria-label="Driver-facing mobile phone preview">
+          <div class="w-full max-w-[500px] flex flex-col items-center gap-gutter-xs">
+
+            <!-- Exact Required Heading Above Phone -->
+            <div class="w-full flex items-center justify-between px-1">
+              <div class="flex items-center gap-gutter-xs">
+                <i data-lucide="smartphone" class="w-4 h-4 text-light-primary shrink-0" aria-hidden="true"></i>
+                <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-navy tracking-wide">
+                  WHAT THE CUSTOMER SEES
+                </h2>
+              </div>
+              <span id="preview-mode-pill" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-teal-soft text-light-primary border border-teal-accent">
+                Reliability-Aware Feed
+              </span>
+            </div>
+
+            <!-- Slim Modern Smartphone Frame -->
+            <div class="w-full rounded-xl bg-light-inverse-surface p-1.5 shadow-lg border border-light-surface-container-high">
+              <!-- Minimal Top Camera Dot -->
+              <div class="flex items-center justify-center py-1">
+                <span class="w-2 h-2 rounded-full bg-light-surface-container-highest"></span>
+              </div>
+
+              <!-- Mobile App Viewport -->
+              <div class="bg-light-surface rounded-lg overflow-hidden border border-light-outline-variant flex flex-col">
+
+                <!-- Mobile App Top Bar -->
+                <div class="bg-light-surface-container-lowest px-gutter-md py-gutter-sm border-b border-light-outline-variant">
+                  <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                    <div>
+                      <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-navy">
+                        Engineering North Lot
+                      </h3>
+                      <div class="flex items-center gap-gutter-xs mt-0.5">
+                        <span id="mobile-feed-health" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-available-bg text-available border border-available-border font-label text-label-sm">
+                          <span id="mobile-feed-dot" class="w-1.5 h-1.5 rounded-full bg-available"></span>
+                          <span id="mobile-feed-label">LIVE</span>
+                        </span>
+                        <span id="mobile-freshness" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                          Updated 4s ago
+                        </span>
+                      </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <div id="mobile-avail-count" data-design-text-token="mono-md" class="font-mono text-mono-md text-available tabular-nums">12 free</div>
+                      <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">of 30 spaces</div>
+                    </div>
+                  </div>
+
+                  <!-- Student / Faculty Selector -->
+                  <div class="grid grid-cols-2 rounded bg-light-surface-container-low p-0.5 border border-light-outline-variant" role="group" aria-label="Permit type">
+                    <button id="role-student" type="button" class="py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+                      Student
+                    </button>
+                    <button id="role-faculty" type="button" class="py-1 rounded-sm text-light-on-surface-variant hover:text-navy font-label text-label-md transition-colors duration-state-change">
+                      Faculty
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Mobile Body -->
+                <div class="p-gutter-sm flex flex-col gap-gutter-sm">
+
+                  <!-- Recommended Parking Card (Larger & Prominent) -->
+                  <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border-2 border-teal-accent rounded-md p-gutter-md shadow-sm">
+                    <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                      <div class="flex items-center gap-1.5">
+                        <i data-lucide="star" class="w-4 h-4 text-teal-accent fill-teal-accent shrink-0" aria-hidden="true"></i>
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Recommended Space</span>
+                      </div>
+                      <span id="rec-verified-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-available-bg text-available border border-available-border tabular-nums shrink-0">
+                        Verified 12s
+                      </span>
+                    </div>
+
+                    <div class="flex items-center gap-gutter-md mb-gutter-sm">
+                      <div class="w-12 h-12 rounded-md bg-teal-soft text-light-primary border border-teal-accent flex items-center justify-center font-mono text-headline-lg tabular-nums shrink-0" id="rec-space-id">
+                        P04
+                      </div>
+                      <div class="min-w-0">
+                        <div id="rec-zone" data-design-text-token="headline-md" class="font-headline text-headline-md text-navy">
+                          Zone A · North Entrance
+                        </div>
+                        <div id="rec-reason" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                          Verified vacant across 6 consecutive frames · closest open bay
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant text-light-on-surface-variant">
+                      <div class="flex items-center gap-1.5">
+                        <i data-lucide="footprints" class="w-4 h-4 text-light-primary shrink-0" aria-hidden="true"></i>
+                        <span id="rec-distance" data-design-text-token="body-md" class="font-body text-body-md tabular-nums">~28 m to entrance</span>
+                      </div>
+                      <div class="flex items-center gap-1.5 justify-end">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-light-primary shrink-0" aria-hidden="true"></i>
+                        <span id="rec-duration" data-design-text-token="body-md" class="font-body text-body-md tabular-nums">Stable 12s</span>
+                      </div>
+                    </div>
+
+                    <!-- Alternative Recommendation -->
+                    <div class="mt-gutter-xs pt-gutter-xs border-t border-light-outline-variant flex items-center justify-between">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Alternative recommendation:</span>
+                      <span id="rec-alternative" data-design-text-token="mono-md" class="font-mono text-mono-md text-navy tabular-nums">P09 · Zone A (~38 m)</span>
+                    </div>
+                  </article>
+
+                  <!-- Simplified Campus Entrance Map + 30 Spaces (P01-P30) -->
+                  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-sm">
+                    <!-- Campus Entrance Banner -->
+                    <div class="flex items-center justify-between px-gutter-sm py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant mb-gutter-xs">
+                      <div class="flex items-center gap-1.5">
+                        <i data-lucide="building-2" class="w-4 h-4 text-navy" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Engineering Block Entrance</span>
+                      </div>
+                      <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary">
+                        <i data-lucide="arrow-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        Walkway
+                      </span>
+                    </div>
+
+                    <!-- Zone A (P01 - P10) -->
+                    <div class="mb-gutter-xs">
+                      <div class="flex items-center justify-between mb-1 px-0.5">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy">Zone A · Closest (P01–P10)</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">25–45m</span>
+                      </div>
+                      <div id="zone-a-grid" class="grid grid-cols-5 gap-1.5"></div>
+                    </div>
+
+                    <!-- Aisle / Entry Drive -->
+                    <div class="my-1 py-1 px-gutter-sm rounded bg-light-surface-container-low border border-dashed border-light-outline-variant flex items-center justify-between">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">← North Entry Drive</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Aisle 1 →</span>
+                    </div>
+
+                    <!-- Zone B (P11 - P20) -->
+                    <div class="my-gutter-xs">
+                      <div class="flex items-center justify-between mb-1 px-0.5">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy">Zone B · Central (P11–P20)</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">50–75m</span>
+                      </div>
+                      <div id="zone-b-grid" class="grid grid-cols-5 gap-1.5"></div>
+                    </div>
+
+                    <!-- Aisle 2 -->
+                    <div class="my-1 py-1 px-gutter-sm rounded bg-light-surface-container-low border border-dashed border-light-outline-variant flex items-center justify-between">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Aisle 2</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Loop Turn →</span>
+                    </div>
+
+                    <!-- Zone C (P21 - P30) -->
+                    <div class="mt-gutter-xs">
+                      <div class="flex items-center justify-between mb-1 px-0.5">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy">Zone C · Outer (P21–P30)</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">80–110m</span>
+                      </div>
+                      <div id="zone-c-grid" class="grid grid-cols-5 gap-1.5"></div>
+                    </div>
+
+                    <!-- Readable Map Legend -->
+                    <div class="mt-gutter-sm pt-gutter-xs border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                      <span class="inline-flex items-center gap-1 text-available font-label text-label-sm">
+                        <span class="w-2.5 h-2.5 rounded-sm bg-available-bg border border-available-border"></span> Available
+                      </span>
+                      <span class="inline-flex items-center gap-1 text-occupied font-label text-label-sm">
+                        <span class="w-2.5 h-2.5 rounded-sm bg-occupied-bg border border-occupied-border"></span> Occupied
+                      </span>
+                      <span class="inline-flex items-center gap-1 text-uncertain font-label text-label-sm">
+                        <span class="w-2.5 h-2.5 rounded-sm bg-uncertain-bg border border-uncertain-border"></span> Uncertain
+                      </span>
+                      <span class="inline-flex items-center gap-1 text-stale font-label text-label-sm">
+                        <span class="w-2.5 h-2.5 rounded-sm bg-stale-bg border border-stale-border"></span> Stale
+                      </span>
+                      <span class="inline-flex items-center gap-1 text-navy font-label text-label-sm">
+                        <span class="w-2.5 h-2.5 rounded-sm bg-offline-bg border border-offline-border"></span> Offline
+                      </span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Minimal Home Indicator -->
+              <div class="flex justify-center py-1">
+                <div class="w-20 h-1 rounded-full bg-light-surface-container-high"></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Initial 30-space state for Engineering Block, North Lot (P01-P30)
+      const baseSpaces = [
+        // Zone A: P01-P10
+        { id: 'P01', zone: 'A', status: 'occupied' },
+        { id: 'P02', zone: 'A', status: 'occupied' },
+        { id: 'P03', zone: 'A', status: 'uncertain' },
+        { id: 'P04', zone: 'A', status: 'available', recommended: true },
+        { id: 'P05', zone: 'A', status: 'occupied' },
+        { id: 'P06', zone: 'A', status: 'available' },
+        { id: 'P07', zone: 'A', status: 'occupied' },
+        { id: 'P08', zone: 'A', status: 'stale' },
+        { id: 'P09', zone: 'A', status: 'available', alternative: true },
+        { id: 'P10', zone: 'A', status: 'occupied' },
+        // Zone B: P11-P20
+        { id: 'P11', zone: 'B', status: 'available' },
+        { id: 'P12', zone: 'B', status: 'occupied' },
+        { id: 'P13', zone: 'B', status: 'uncertain' },
+        { id: 'P14', zone: 'B', status: 'available' },
+        { id: 'P15', zone: 'B', status: 'occupied' },
+        { id: 'P16', zone: 'B', status: 'available' },
+        { id: 'P17', zone: 'B', status: 'stale' },
+        { id: 'P18', zone: 'B', status: 'occupied' },
+        { id: 'P19', zone: 'B', status: 'available' },
+        { id: 'P20', zone: 'B', status: 'offline' },
+        // Zone C: P21-P30
+        { id: 'P21', zone: 'C', status: 'available' },
+        { id: 'P22', zone: 'C', status: 'available' },
+        { id: 'P23', zone: 'C', status: 'occupied' },
+        { id: 'P24', zone: 'C', status: 'uncertain' },
+        { id: 'P25', zone: 'C', status: 'available' },
+        { id: 'P26', zone: 'C', status: 'occupied' },
+        { id: 'P27', zone: 'C', status: 'available' },
+        { id: 'P28', zone: 'C', status: 'offline' },
+        { id: 'P29', zone: 'C', status: 'available' },
+        { id: 'P30', zone: 'C', status: 'occupied' }
+      ];
+
+      let state = {
+        running: true,
+        tick: 142,
+        speed: 1,
+        seed: 4096,
+        errorRate: 10,
+        globalOutage: false,
+        zoneOutages: { A: false, B: false, C: false },
+        preset: 'normal',
+        dataSource: 'reliability-aware', // 'reliability-aware' | 'baseline'
+        driverRole: 'student', // 'student' | 'faculty'
+        advancedOpen: false
+      };
+
+      const styleMap = {
+        available: {
+          cls: 'bg-available-bg text-available border-available-border',
+          icon: 'check-circle-2'
+        },
+        occupied: {
+          cls: 'bg-occupied-bg text-occupied border-occupied-border',
+          icon: 'car'
+        },
+        uncertain: {
+          cls: 'bg-uncertain-bg text-uncertain border-uncertain-border',
+          icon: 'help-circle'
+        },
+        stale: {
+          cls: 'bg-stale-bg text-stale border-stale-border',
+          icon: 'clock'
+        },
+        offline: {
+          cls: 'bg-offline-bg text-offline border-offline-border',
+          icon: 'wifi-off'
+        }
+      };
+
+      function getEffectiveSpaces() {
+        return baseSpaces.map((sp) => {
+          let effStatus = sp.status;
+          if (state.globalOutage) {
+            effStatus = state.dataSource === 'reliability-aware' ? 'offline' : 'stale';
+          } else if (state.zoneOutages[sp.zone]) {
+            effStatus = 'offline';
+          } else if (state.errorRate >= 20 && effStatus === 'available' && (sp.id === 'P06' || sp.id === 'P14' || sp.id === 'P22')) {
+            effStatus = state.dataSource === 'reliability-aware' ? 'uncertain' : 'available';
+          }
+          if (state.dataSource === 'baseline' && !state.globalOutage && !state.zoneOutages[sp.zone]) {
+            if (effStatus === 'uncertain' || effStatus === 'stale') {
+              effStatus = 'available';
+            }
+          }
+          return Object.assign({}, sp, { effStatus });
+        });
+      }
+
+      function updateFeedHealthUI() {
+        const badge = document.getElementById('mobile-feed-health');
+        const dot = document.getElementById('mobile-feed-dot');
+        const label = document.getElementById('mobile-feed-label');
+        const freshness = document.getElementById('mobile-freshness');
+
+        const anyZoneOut = state.zoneOutages.A || state.zoneOutages.B || state.zoneOutages.C;
+
+        if (state.globalOutage) {
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-offline-bg text-offline border border-offline-border font-label text-label-sm';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-offline';
+          label.textContent = 'OFFLINE';
+          freshness.textContent = 'Gateway unreachable';
+        } else if (anyZoneOut) {
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-stale-bg text-stale border border-stale-border font-label text-label-sm';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-stale';
+          label.textContent = 'STALE';
+          freshness.textContent = 'Partial zone outage';
+        } else if (state.errorRate >= 20) {
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-uncertain-bg text-uncertain border border-uncertain-border font-label text-label-sm';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-uncertain';
+          label.textContent = 'UNCERTAIN';
+          freshness.textContent = 'Elevated CV noise';
+        } else {
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-available-bg text-available border border-available-border font-label text-label-sm';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-available';
+          label.textContent = 'LIVE';
+          freshness.textContent = 'Updated 4s ago';
+        }
+      }
+
+      function resetMetricsSlots() {
+        ['precision', 'recall', 'f1', 'fvr', 'cov', 'lat', 'mis'].forEach(k => {
+          const b = document.getElementById(`m-${k}-base`);
+          const r = document.getElementById(`m-${k}-ra`);
+          if (b) b.textContent = '—';
+          if (r) r.textContent = '—';
+          const bb = document.getElementById(`bar-${k}-base`);
+          const br = document.getElementById(`bar-${k}-ra`);
+          if (bb) bb.style.width = '0%';
+          if (br) br.style.width = '0%';
+        });
+        document.getElementById('metrics-status-note').textContent = 'Dynamic run slots · awaiting simulation output';
+      }
+
+      function renderSpaces() {
+        const spaces = getEffectiveSpaces();
+        const zones = { A: [], B: [], C: [] };
+        spaces.forEach(s => zones[s.zone].push(s));
+
+        const recId = state.globalOutage
+          ? '—'
+          : (state.dataSource === 'baseline' ? 'P03' : (state.driverRole === 'faculty' ? 'P06' : 'P04'));
+        const altId = state.globalOutage ? '—' : (state.driverRole === 'faculty' ? 'P04' : 'P09');
+
+        document.getElementById('rec-space-id').textContent = recId;
+        document.getElementById('rec-zone').textContent = state.globalOutage
+          ? 'No Verified Bay Available'
+          : (state.driverRole === 'faculty' ? 'Zone A · Faculty Priority' : 'Zone A · North Entrance');
+        document.getElementById('rec-distance').textContent = state.globalOutage
+          ? '— m to entrance'
+          : (state.driverRole === 'faculty' ? '~24 m to entrance' : '~28 m to entrance');
+        document.getElementById('rec-alternative').textContent = state.globalOutage
+          ? 'None (gateway offline)'
+          : `${altId} · Zone A (~38 m)`;
+
+        const badge = document.getElementById('rec-verified-badge');
+        const reason = document.getElementById('rec-reason');
+        if (state.globalOutage) {
+          badge.textContent = 'Feed Offline';
+          badge.className = 'font-label text-label-sm px-2.5 py-0.5 rounded-full bg-offline-bg text-offline border border-offline-border tabular-nums shrink-0';
+          document.getElementById('rec-duration').textContent = 'No signal';
+          reason.textContent = 'Network outage active · reliability filter withholds unverified bays';
+        } else if (state.dataSource === 'baseline') {
+          badge.textContent = 'Unverified';
+          badge.className = 'font-label text-label-sm px-2.5 py-0.5 rounded-full bg-uncertain-bg text-uncertain border border-uncertain-border tabular-nums shrink-0';
+          document.getElementById('rec-duration').textContent = 'Raw frame';
+          reason.textContent = 'Selected from latest raw CV frame · unverified against detection noise';
+        } else {
+          badge.textContent = 'Verified 12s';
+          badge.className = 'font-label text-label-sm px-2.5 py-0.5 rounded-full bg-available-bg text-available border border-available-border tabular-nums shrink-0';
+          document.getElementById('rec-duration').textContent = 'Stable 12s';
+          reason.textContent = 'Verified vacant across 6 consecutive frames · closest open bay';
+        }
+
+        const availCount = spaces.filter(s => s.effStatus === 'available').length;
+        document.getElementById('mobile-avail-count').textContent = `${availCount} free`;
+
+        ['A', 'B', 'C'].forEach(z => {
+          const container = document.getElementById(`zone-${z.toLowerCase()}-grid`);
+          container.innerHTML = zones[z].map(sp => {
+            const st = styleMap[sp.effStatus];
+            const isRec = sp.id === recId;
+            const ringCls = isRec ? 'ring-2 ring-teal-accent border-teal-accent shadow-sm' : '';
+            const iconName = isRec ? 'star' : st.icon;
+            return `
+              <div class="rounded border py-2 px-1 flex flex-col items-center justify-center gap-1 ${st.cls} ${ringCls}" title="${sp.id}: ${sp.effStatus}">
+                <i data-lucide="${iconName}" class="w-4 h-4 ${isRec ? 'text-teal-accent' : ''}" aria-hidden="true"></i>
+                <span class="font-mono text-mono-md leading-none tabular-nums">${sp.id}</span>
+              </div>
+            `;
+          }).join('');
+        });
+
+        updateFeedHealthUI();
+        if (window.lucide) {
+          lucide.createIcons();
+        }
+      }
+
+      function syncOutageControlsUI() {
+        const btn = document.getElementById('outage-toggle');
+        const thumb = document.getElementById('outage-thumb');
+        btn.setAttribute('aria-checked', String(state.globalOutage));
+        if (state.globalOutage) {
+          btn.classList.remove('bg-light-surface-container-high');
+          btn.classList.add('bg-light-primary');
+          thumb.classList.remove('translate-x-0.5');
+          thumb.classList.add('translate-x-5');
+        } else {
+          btn.classList.add('bg-light-surface-container-high');
+          btn.classList.remove('bg-light-primary');
+          thumb.classList.add('translate-x-0.5');
+          thumb.classList.remove('translate-x-5');
+        }
+
+        document.querySelectorAll('.zone-cam-btn').forEach(zb => {
+          const z = zb.getAttribute('data-zone-cam');
+          if (state.zoneOutages[z]) {
+            zb.className = 'zone-cam-btn px-2 py-0.5 rounded border border-offline-border bg-offline-bg text-offline font-label text-label-sm transition-colors duration-state-change';
+          } else {
+            zb.className = 'zone-cam-btn px-2 py-0.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-navy font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change';
+          }
+        });
+      }
+
+      // Tick loop
+      let timer = null;
+      function updateTickUI() {
+        document.getElementById('tick-counter').textContent = String(state.tick).padStart(4, '0');
+        const badge = document.getElementById('sim-status-badge');
+        const dot = document.getElementById('sim-status-dot');
+        const txt = document.getElementById('sim-status-text');
+        if (state.running) {
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-available-bg text-available border border-available-border';
+          dot.className = 'w-2 h-2 rounded-full bg-available';
+          txt.textContent = 'Running';
+        } else {
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-uncertain-bg text-uncertain border border-uncertain-border';
+          dot.className = 'w-2 h-2 rounded-full bg-uncertain';
+          txt.textContent = 'Paused';
+        }
+      }
+
+      function startLoop() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(() => {
+          if (state.running) {
+            state.tick += 1;
+            updateTickUI();
+          }
+        }, 1000 / state.speed);
+      }
+
+      // Event Listeners
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const preset = btn.getAttribute('data-preset');
+          state.preset = preset;
+          document.querySelectorAll('.preset-btn').forEach(b => {
+            b.className = 'preset-btn px-2 py-0.5 rounded-sm text-light-on-surface-variant hover:text-navy font-label text-label-sm transition-colors duration-state-change';
+          });
+          btn.className = 'preset-btn px-2 py-0.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change';
+
+          if (preset === 'normal') {
+            state.errorRate = 10;
+            state.globalOutage = false;
+            state.zoneOutages = { A: false, B: false, C: false };
+          } else if (preset === 'errors') {
+            state.errorRate = 25;
+            state.globalOutage = false;
+            state.zoneOutages = { A: false, B: false, C: false };
+          } else if (preset === 'outage') {
+            state.errorRate = 10;
+            state.globalOutage = true;
+            state.zoneOutages = { A: false, B: true, C: true };
+          }
+          document.getElementById('error-rate-slider').value = String(state.errorRate);
+          document.getElementById('error-rate-value').textContent = `${state.errorRate}%`;
+          syncOutageControlsUI();
+          renderSpaces();
+        });
+      });
+
+      document.getElementById('btn-start').addEventListener('click', () => {
+        state.running = true;
+        updateTickUI();
+      });
+
+      document.getElementById('btn-pause').addEventListener('click', () => {
+        state.running = false;
+        updateTickUI();
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        state.running = false;
+        state.tick = 0;
+        resetMetricsSlots();
+        updateTickUI();
+      });
+
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.speed = Number(btn.getAttribute('data-speed'));
+          document.querySelectorAll('.speed-btn').forEach(b => {
+            b.className = 'speed-btn px-gutter-md py-1 rounded-sm text-light-on-surface-variant hover:text-navy font-mono text-mono-sm transition-colors duration-state-change';
+          });
+          btn.className = 'speed-btn px-gutter-md py-1 rounded-sm bg-light-primary text-light-on-primary font-mono text-mono-sm transition-colors duration-state-change';
+          startLoop();
+        });
+      });
+
+      document.getElementById('btn-apply-seed').addEventListener('click', () => {
+        const val = parseInt(document.getElementById('seed-input').value, 10);
+        if (!isNaN(val)) {
+          state.seed = val;
+          document.getElementById('seed-indicator').textContent = String(val);
+        }
+      });
+
+      document.getElementById('error-rate-slider').addEventListener('input', (e) => {
+        state.errorRate = Number(e.target.value);
+        document.getElementById('error-rate-value').textContent = `${state.errorRate}%`;
+        renderSpaces();
+      });
+
+      document.getElementById('outage-toggle').addEventListener('click', () => {
+        state.globalOutage = !state.globalOutage;
+        syncOutageControlsUI();
+        renderSpaces();
+      });
+
+      document.querySelectorAll('.zone-cam-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const z = btn.getAttribute('data-zone-cam');
+          state.zoneOutages[z] = !state.zoneOutages[z];
+          syncOutageControlsUI();
+          renderSpaces();
+        });
+      });
+
+      document.getElementById('src-reliability').addEventListener('click', () => {
+        state.dataSource = 'reliability-aware';
+        document.getElementById('src-reliability').className = 'px-gutter-sm py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change text-center';
+        document.getElementById('src-baseline').className = 'px-gutter-sm py-1 rounded-sm text-light-on-surface-variant hover:text-navy font-label text-label-md transition-colors duration-state-change text-center';
+        document.getElementById('preview-mode-pill').textContent = 'Reliability-Aware Feed';
+        renderSpaces();
+      });
+
+      document.getElementById('src-baseline').addEventListener('click', () => {
+        state.dataSource = 'baseline';
+        document.getElementById('src-baseline').className = 'px-gutter-sm py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change text-center';
+        document.getElementById('src-reliability').className = 'px-gutter-sm py-1 rounded-sm text-light-on-surface-variant hover:text-navy font-label text-label-md transition-colors duration-state-change text-center';
+        document.getElementById('preview-mode-pill').textContent = 'Baseline Raw Feed';
+        renderSpaces();
+      });
+
+      document.getElementById('role-student').addEventListener('click', () => {
+        state.driverRole = 'student';
+        document.getElementById('role-student').className = 'py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change';
+        document.getElementById('role-faculty').className = 'py-1 rounded-sm text-light-on-surface-variant hover:text-navy font-label text-label-md transition-colors duration-state-change';
+        renderSpaces();
+      });
+
+      document.getElementById('role-faculty').addEventListener('click', () => {
+        state.driverRole = 'faculty';
+        document.getElementById('role-faculty').className = 'py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change';
+        document.getElementById('role-student').className = 'py-1 rounded-sm text-light-on-surface-variant hover:text-navy font-label text-label-md transition-colors duration-state-change';
+        renderSpaces();
+      });
+
+      document.getElementById('advanced-toggle-btn').addEventListener('click', () => {
+        state.advancedOpen = !state.advancedOpen;
+        const panel = document.getElementById('advanced-settings-panel');
+        const chevron = document.getElementById('advanced-chevron');
+        const btn = document.getElementById('advanced-toggle-btn');
+        btn.setAttribute('aria-expanded', String(state.advancedOpen));
+        panel.classList.toggle('hidden', !state.advancedOpen);
+        chevron.style.transform = state.advancedOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+
+      syncOutageControlsUI();
+      renderSpaces();
+      updateTickUI();
+      startLoop();
+    })();
+  </script>
+
+
+</body></html>
