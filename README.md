@@ -7,7 +7,7 @@
 ![Recharts](https://img.shields.io/badge/Recharts-2.15-22B5BF)
 
 **Project Owner**
-Danah Raj K
+-Danah Raj K
 
 **Contributors**
 - Akula Nikhil
